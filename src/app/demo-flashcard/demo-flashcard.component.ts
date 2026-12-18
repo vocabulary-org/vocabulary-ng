@@ -1,10 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { WordView, WordReviewResultType } from '../shared/model/flashcard.model';
+import { ResultTier, resultTierFor } from '../shared/model/flashcard-result';
 import { DEMO_LANGUAGES, DemoLangCode, DemoLanguage, getDemoWords } from '../shared/data/demo-words';
 import { TranslocoModule } from '@jsverse/transloco';
+
+/** Time the revealed card stays on screen before moving to the next one. */
+const AUTO_NEXT_MS = 6000;
+const TIMER_STEP_MS = 100;
 
 type SessionState = 'pick-language' | 'sentence' | 'translation' | 'complete';
 
@@ -18,9 +23,8 @@ interface ReviewEntry {
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, TranslocoModule],
   templateUrl: './demo-flashcard.component.html',
-  styleUrl: './demo-flashcard.component.css',
 })
-export class DemoFlashcardComponent {
+export class DemoFlashcardComponent implements OnDestroy {
   readonly languages: DemoLanguage[] = DEMO_LANGUAGES;
 
   state: SessionState = 'pick-language';
@@ -30,8 +34,10 @@ export class DemoFlashcardComponent {
   words: WordView[] = [];
   currentIndex = 0;
   reviewed: ReviewEntry[] = [];
-  isFlipped = false;
-  skipTransition = false;
+  lastResult?: WordReviewResultType;
+  isPaused = false;
+  remainingMs = AUTO_NEXT_MS;
+  private timerInterval: ReturnType<typeof setInterval> | null = null;
 
   get currentWord(): WordView {
     return this.words[this.currentIndex];
@@ -43,6 +49,10 @@ export class DemoFlashcardComponent {
 
   get wrongCount(): number {
     return this.reviewed.filter(r => r.result === 'WRONG').length;
+  }
+
+  get resultTier(): ResultTier {
+    return resultTierFor(this.rightCount, this.words.length);
   }
 
   get skipCount(): number {
@@ -79,36 +89,30 @@ export class DemoFlashcardComponent {
     this.words = getDemoWords(this.fromLang, this.toLang);
     this.currentIndex = 0;
     this.reviewed = [];
-    this.isFlipped = false;
+    this.lastResult = undefined;
+    this.resetTimer();
     this.state = 'sentence';
   }
 
-  reveal(): void {
-    this.isFlipped = true;
+  answer(result: WordReviewResultType): void {
+    if (this.state !== 'sentence') return;
+    this.reviewed.push({ word: this.currentWord, result });
+    this.lastResult = result;
     this.state = 'translation';
+    this.resetTimer();
+    this.startTimer();
   }
 
-  submit(result: WordReviewResultType): void {
-    this.reviewed.push({ word: this.currentWord, result });
+  next(): void {
+    if (this.state !== 'translation') return;
+    this.resetTimer();
+    this.lastResult = undefined;
 
-    const advance = () => {
-      if (this.currentIndex + 1 >= this.words.length) {
-        this.state = 'complete';
-      } else {
-        this.currentIndex++;
-        this.state = 'sentence';
-      }
-    };
-
-    if (this.isFlipped) {
-      this.skipTransition = true;
-      this.isFlipped = false;
-      setTimeout(() => {
-        this.skipTransition = false;
-        advance();
-      }, 50);
+    if (this.currentIndex + 1 >= this.words.length) {
+      this.state = 'complete';
     } else {
-      advance();
+      this.currentIndex++;
+      this.state = 'sentence';
     }
   }
 
@@ -117,6 +121,52 @@ export class DemoFlashcardComponent {
   }
 
   changeLang(): void {
+    this.resetTimer();
     this.state = 'pick-language';
+  }
+
+  ngOnDestroy(): void {
+    this.stopTimer();
+  }
+
+  togglePause(): void {
+    if (this.isPaused) {
+      this.isPaused = false;
+      this.startTimer();
+    } else {
+      this.pause();
+    }
+  }
+
+  pause(): void {
+    this.stopTimer();
+    this.isPaused = true;
+  }
+
+  get secondsLeft(): number {
+    return Math.ceil(this.remainingMs / 1000);
+  }
+
+  private startTimer(): void {
+    this.stopTimer();
+    this.timerInterval = setInterval(() => {
+      this.remainingMs = Math.max(0, this.remainingMs - TIMER_STEP_MS);
+      if (this.remainingMs === 0) {
+        this.next();
+      }
+    }, TIMER_STEP_MS);
+  }
+
+  private stopTimer(): void {
+    if (this.timerInterval !== null) {
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
+  }
+
+  private resetTimer(): void {
+    this.stopTimer();
+    this.isPaused = false;
+    this.remainingMs = AUTO_NEXT_MS;
   }
 }

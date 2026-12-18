@@ -1,15 +1,21 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { FlashcardService } from '../shared/service/flashcard/flashcard.service';
 import { UserLanguagesService } from '../shared/service/user/user-languages.service';
+import { WordService } from '../shared/service/word/word.service';
 import { LanguagesStore } from '../shared/store/language.store';
 import { WordView, WordReviewResultType } from '../shared/model/flashcard.model';
+import { ResultTier, resultTierFor } from '../shared/model/flashcard-result';
 import { Language } from '../shared/model/language';
 import { LANGUAGE_FLAGS } from '../shared/model/flag';
 import { TooltipDirective } from '../shared/directive/tooltip.directive';
+
+/** Time the revealed card stays on screen before moving to the next one. */
+const AUTO_NEXT_MS = 6000;
+const TIMER_STEP_MS = 100;
 
 type SessionState = 'loading' | 'no-languages' | 'no-words' | 'error' | 'sentence' | 'translation' | 'complete';
 
@@ -23,11 +29,11 @@ interface ReviewEntry {
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, TooltipDirective],
   templateUrl: './flashcard.component.html',
-  styleUrl: './flashcard.component.css',
 })
-export class FlashcardComponent implements OnInit {
+export class FlashcardComponent implements OnInit, OnDestroy {
   private readonly flashcardService = inject(FlashcardService);
   private readonly userLanguagesService = inject(UserLanguagesService);
+  private readonly wordService = inject(WordService);
   private readonly languagesStore = inject(LanguagesStore);
 
   readonly flags = LANGUAGE_FLAGS;
@@ -37,8 +43,11 @@ export class FlashcardComponent implements OnInit {
   currentIndex = 0;
   reviewed: ReviewEntry[] = [];
   error?: string;
-  isFlipped = false;
-  skipTransition = false;
+  lastResult?: WordReviewResultType;
+  isPaused = false;
+  showDetails = false;
+  remainingMs = AUTO_NEXT_MS;
+  private timerInterval: ReturnType<typeof setInterval> | null = null;
 
   languages: Language[] = [];
   filterMyLanguages = false;
@@ -54,12 +63,24 @@ export class FlashcardComponent implements OnInit {
     return this.words[this.currentIndex];
   }
 
+  get fromLanguage(): Language | undefined {
+    return this.languages.find(l => l.uuid === this.languageUuid);
+  }
+
+  get toLanguage(): Language | undefined {
+    return this.languages.find(l => l.uuid === this.languageToUuid);
+  }
+
   get rightCount(): number {
     return this.reviewed.filter(r => r.result === 'RIGHT').length;
   }
 
   get wrongCount(): number {
     return this.reviewed.filter(r => r.result === 'WRONG').length;
+  }
+
+  get resultTier(): ResultTier {
+    return resultTierFor(this.rightCount, this.words.length);
   }
 
   get skipCount(): number {
@@ -118,7 +139,9 @@ export class FlashcardComponent implements OnInit {
 
   private loadWords(): void {
     this.state = 'loading';
-    this.isFlipped = false;
+    this.lastResult = undefined;
+    this.resetTimer();
+    this.showDetails = false;
     this.flashcardService.getWordsForReview(this.languageUuid!, this.languageToUuid!, 10).subscribe({
       next: (words) => {
         if (words.length === 0) {
@@ -129,6 +152,7 @@ export class FlashcardComponent implements OnInit {
         this.currentIndex = 0;
         this.reviewed = [];
         this.state = 'sentence';
+        this.loadDetails(words);
       },
       error: () => {
         this.error = 'Could not load words. Please try again.';
@@ -137,40 +161,61 @@ export class FlashcardComponent implements OnInit {
     });
   }
 
-  reveal(): void {
-    this.isFlipped = true;
-    this.state = 'translation';
+  /**
+   * The review endpoint doesn't return description or tags, so fetch each word's details in the
+   * background and fill them in; a failed request just leaves that card without them.
+   */
+  private loadDetails(words: WordView[]): void {
+    for (const word of words) {
+      this.wordService.getById(word.uuid).subscribe({
+        next: (full) => {
+          word.description = full.description;
+          word.tags = full.tags;
+        },
+        error: () => {},
+      });
+    }
   }
 
-  submit(result: WordReviewResultType): void {
-    this.flashcardService.review(this.currentWord.uuid, result).subscribe({
-      next: () => {
-        this.reviewed.push({ word: this.currentWord, result });
+  get hasDetails(): boolean {
+    return !!this.currentWord?.description?.trim() || !!this.currentWord?.tags?.length;
+  }
 
-        const advance = () => {
-          if (this.currentIndex + 1 >= this.words.length) {
-            this.state = 'complete';
-          } else {
-            this.currentIndex++;
-            this.state = 'sentence';
-          }
-        };
+  toggleDetails(): void {
+    this.showDetails = !this.showDetails;
+    if (this.showDetails) this.pause();
+  }
 
-        if (this.isFlipped) {
-          this.skipTransition = true;
-          this.isFlipped = false;
-          setTimeout(() => {
-            this.skipTransition = false;
-            advance();
-          }, 50);
-        } else {
-          advance();
-        }
-      },
+  answer(result: WordReviewResultType): void {
+    if (this.state !== 'sentence') return;
+    const word = this.currentWord;
+    this.error = undefined;
+    this.lastResult = result;
+    this.state = 'translation';
+    this.resetTimer();
+    this.startTimer();
+
+    this.flashcardService.review(word.uuid, result).subscribe({
+      next: () => this.reviewed.push({ word, result }),
       error: () => {
         this.error = 'Could not save review. Please try again.';
       },
     });
+  }
+
+  next(): void {
+    if (this.state !== 'translation') return;
+    this.resetTimer();
+    this.showDetails = false;
+    this.error = undefined;
+    this.lastResult = undefined;
+
+    if (this.currentIndex + 1 >= this.words.length) {
+      this.state = 'complete';
+    } else {
+      this.currentIndex++;
+      this.state = 'sentence';
+    }
   }
 
   restart(): void {
@@ -180,5 +225,50 @@ export class FlashcardComponent implements OnInit {
   retry(): void {
     this.error = undefined;
     this.ngOnInit();
+  }
+
+  ngOnDestroy(): void {
+    this.stopTimer();
+  }
+
+  togglePause(): void {
+    if (this.isPaused) {
+      this.isPaused = false;
+      this.startTimer();
+    } else {
+      this.pause();
+    }
+  }
+
+  pause(): void {
+    this.stopTimer();
+    this.isPaused = true;
+  }
+
+  get secondsLeft(): number {
+    return Math.ceil(this.remainingMs / 1000);
+  }
+
+  private startTimer(): void {
+    this.stopTimer();
+    this.timerInterval = setInterval(() => {
+      this.remainingMs = Math.max(0, this.remainingMs - TIMER_STEP_MS);
+      if (this.remainingMs === 0) {
+        this.next();
+      }
+    }, TIMER_STEP_MS);
+  }
+
+  private stopTimer(): void {
+    if (this.timerInterval !== null) {
+      clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
+  }
+
+  private resetTimer(): void {
+    this.stopTimer();
+    this.isPaused = false;
+    this.remainingMs = AUTO_NEXT_MS;
   }
 }

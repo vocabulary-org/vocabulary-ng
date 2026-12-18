@@ -1,7 +1,12 @@
+import { TagSuggestion } from './word.model';
+
 export interface WordView {
   uuid: string;
   sentence: string;
   translation: string;
+  /** Not sent by the review endpoint; filled in from the word details. */
+  description?: string | null;
+  tags?: TagSuggestion[];
 }
 
 export interface WordLearning {

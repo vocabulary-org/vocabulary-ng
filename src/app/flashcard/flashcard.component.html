@@ -2,7 +2,7 @@
 
   <!-- Language selector -->
   @if (languages.length > 0) {
-  <div class="d-flex align-items-center justify-content-center gap-2 mb-4 flex-wrap">
+  <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
     <div class="form-check form-switch mb-0 me-1">
       <input class="form-check-input" type="checkbox" role="switch" id="filterMyLanguages"
         [(ngModel)]="filterMyLanguages" (change)="onLanguageFilterChange()" />
@@ -80,7 +80,7 @@
 
   <!-- Active session -->
   @if (state === 'sentence' || state === 'translation') {
-  <div class="row justify-content-center">
+  <div class="row">
     <div class="col-md-7 col-lg-6">
 
       <!-- Progress -->
@@ -98,59 +98,75 @@
       </div>
 
       <!-- Card -->
-      <div class="card-flip-container mb-4" (click)="state === 'sentence' && reveal()" [style.cursor]="state === 'sentence' ? 'pointer' : 'default'" [title]="state === 'sentence' ? 'Click to reveal the translation' : ''">
-        <div class="card-inner" [class.flipped]="isFlipped" [class.no-transition]="skipTransition">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-header bg-transparent border-0 px-4 pt-3 pb-0">
+          @if (state === 'sentence') {
+          <span class="small text-muted">Do you know the translation?</span>
+          } @else {
+          @switch (lastResult) {
+            @case ('RIGHT') { <span class="badge rounded-pill bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle-fill me-1"></i>You knew it</span> }
+            @case ('WRONG') { <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis"><i class="bi bi-x-circle-fill me-1"></i>Not known</span> }
+            @case ('SKIP') { <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-skip-forward-fill me-1"></i>Skipped</span> }
+          }
+          }
+        </div>
 
-          <!-- Front: sentence -->
-          <div class="card-face card-front rounded-4 d-flex flex-column justify-content-center align-items-center text-center bg-white shadow-sm" style="padding: 2rem">
-            <p class="text-muted small mb-2">Translate this word</p>
-            <h2 class="mb-0">{{ currentWord.sentence }}</h2>
+        <div class="card-body text-start px-4 py-4">
+          <div class="small text-muted mb-1">{{ flags[fromLanguage?.name ?? ''] }} {{ fromLanguage?.name }}</div>
+          <p class="fs-4 lh-sm mb-0">{{ currentWord.sentence }}</p>
+          <!-- Answer: always laid out (just invisible) so the card keeps its height and the buttons don't move -->
+          <div [class.invisible]="state !== 'translation'" [attr.aria-hidden]="state !== 'translation'">
+            <hr class="my-3 opacity-25">
+            <div class="small text-muted mb-1">{{ flags[toLanguage?.name ?? ''] }} {{ toLanguage?.name }}</div>
+            <p class="fs-5 mb-0">{{ currentWord.translation }}</p>
+            @if (hasDetails) {
+            <button class="btn btn-link btn-sm text-muted text-decoration-none px-0 mt-2" (click)="toggleDetails()" [attr.aria-expanded]="showDetails" [disabled]="state !== 'translation'">
+              Details<i class="bi ms-1" [class.bi-chevron-down]="!showDetails" [class.bi-chevron-up]="showDetails"></i>
+            </button>
+            @if (showDetails) {
+            <div class="mt-1">
+              @if (currentWord.description?.trim()) {
+              <p class="small text-body-secondary mb-0">{{ currentWord.description }}</p>
+              }
+              @if (currentWord.tags?.length) {
+              <div class="d-flex flex-wrap gap-2" [class.mt-2]="currentWord.description?.trim()">
+                @for (tag of currentWord.tags!; track tag.tag) {
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">{{ tag.label }}</span>
+                }
+              </div>
+              }
+            </div>
+            }
+            }
           </div>
+        </div>
 
-          <!-- Back: translation -->
-          <div class="card-face card-back rounded-4 d-flex flex-column justify-content-center align-items-center text-center bg-light shadow-sm" style="padding: 2rem">
-            <p class="text-muted small mb-2">Sentence</p>
-            <h2 class="mb-3">{{ currentWord.sentence }}</h2>
-            <hr class="w-100 my-0">
-            <p class="text-muted small mb-2 mt-3">Translation</p>
-            <h3 class="text-primary mb-0">{{ currentWord.translation }}</h3>
+        <div class="card-footer bg-transparent border-0 px-4 pt-0 pb-4">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+          @if (state === 'sentence') {
+          <button class="btn btn-danger px-4" (click)="answer('WRONG')">
+            <i class="bi bi-x-lg me-1"></i>I don't know
+          </button>
+          <button class="btn btn-success px-4" (click)="answer('RIGHT')">
+            <i class="bi bi-check-lg me-1"></i>I know
+          </button>
+          <button class="btn btn-link text-muted text-decoration-none" (click)="answer('SKIP')">
+            Skip<i class="bi bi-chevron-right ms-1"></i>
+          </button>
+          } @else {
+          <button class="btn btn-primary px-4" (click)="next()">
+            {{ currentIndex + 1 >= words.length ? 'Finish' : 'Next' }}@if (!isPaused) {<span class="opacity-75 ms-1">({{ secondsLeft }})</span>}<i class="bi bi-arrow-right ms-1"></i>
+          </button>
+          <button class="btn btn-outline-secondary" (click)="togglePause()" [title]="isPaused ? 'Resume auto-next' : 'Pause auto-next'" [attr.aria-label]="isPaused ? 'Resume auto-next' : 'Pause auto-next'">
+            <i class="bi" [class.bi-pause-fill]="!isPaused" [class.bi-play-fill]="isPaused"></i>
+          </button>
+          <a class="btn btn-link text-muted ms-auto" [routerLink]="['/word', currentWord.uuid]" target="_blank" rel="noopener" (click)="pause()" title="Open word page" aria-label="Open word page">
+            <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+          }
           </div>
-
         </div>
       </div>
-
-      <!-- Hint (first card only) -->
-      @if (state === 'sentence' && currentIndex === 0) {
-      <p class="text-center text-muted small mb-3">
-        <i class="bi bi-hand-index me-1"></i>Tap the card to see the translation
-      </p>
-      }
-
-      <!-- Actions -->
-      @if (state === 'sentence') {
-      <div class="row g-2">
-        <div class="col-12">
-          <button class="btn btn-outline-secondary w-100 btn-lg" (click)="submit('SKIP')">
-            <i class="bi bi-arrow-right me-1"></i>Skip
-          </button>
-        </div>
-      </div>
-      }
-
-      @if (state === 'translation') {
-      <div class="row g-2">
-        <div class="col-6">
-          <button class="btn btn-success w-100 btn-lg" (click)="submit('RIGHT')">
-            <i class="bi bi-check-lg me-1"></i>Right
-          </button>
-        </div>
-        <div class="col-6">
-          <button class="btn btn-danger w-100 btn-lg" (click)="submit('WRONG')">
-            <i class="bi bi-x-lg me-1"></i>Wrong
-          </button>
-        </div>
-      </div>
-      }
 
       @if (error) {
       <p class="text-danger text-center mt-3 small">{{ error }}</p>
@@ -164,9 +180,10 @@
   @if (state === 'complete') {
   <div class="row justify-content-center">
     <div class="col-md-6 text-center py-4">
-      <i class="bi bi-trophy-fill fs-1 text-warning"></i>
-      <h3 class="mt-3">Session complete!</h3>
-      <p class="text-muted">You reviewed {{ words.length }} words.</p>
+      <div class="display-1">{{ resultTier.emoji }}</div>
+      <h3 class="fw-bold mt-2">{{ resultTier.title }}</h3>
+      <p class="text-muted mb-1">{{ resultTier.message }}</p>
+      <p class="mb-0">You got <strong>{{ rightCount }}</strong> of {{ words.length }} right.</p>
 
       <div class="row g-3 my-3">
         <div class="col-4">
