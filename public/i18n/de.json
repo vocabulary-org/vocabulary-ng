@@ -197,5 +197,8 @@
     },
     "wantOwnWords": "Möchtest du deinen eigenen Wortschatz üben?",
     "createFreeAccount": "Kostenloses Konto erstellen"
+  },
+  "quickAdd": {
+    "open": "Satz hinzufügen"
   }
 }

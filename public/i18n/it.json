@@ -197,5 +197,8 @@
     },
     "wantOwnWords": "Vuoi esercitarti con il tuo vocabolario?",
     "createFreeAccount": "Crea un account gratuito"
+  },
+  "quickAdd": {
+    "open": "Aggiungi frase"
   }
 }
