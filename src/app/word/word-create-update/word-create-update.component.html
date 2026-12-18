@@ -4,10 +4,10 @@
       <div class="card border-0 shadow-sm">
 
         <div class="card-header bg-transparent border-0 px-4 pt-4 pb-0">
-          <h5 class="fw-bold mb-1">{{ isEdit() ? 'Edit sentence' : 'Add a sentence' }}</h5>
+          <h5 class="fw-bold mb-1">{{ (isEdit() ? 'wordForm.editTitle' : 'wordForm.addTitle') | transloco }}</h5>
           @if (!isEdit()) {
           <p class="small text-muted mb-0">
-            <i class="bi bi-stars text-info-emphasis me-1"></i>Type a sentence (or a single word) and press Enter: AI translates it for you.
+            <i class="bi bi-stars text-info-emphasis me-1"></i>{{ 'wordForm.intro' | transloco }}
           </p>
           }
         </div>
@@ -16,18 +16,18 @@
 
           <!-- Languages -->
           <div class="d-flex align-items-center gap-2 mb-3">
-            <select class="form-select form-select-sm" formControlName="language" [compareWith]="compareByUuid" aria-label="From language">
-              <option [ngValue]="null" disabled>From</option>
+            <select class="form-select form-select-sm" formControlName="language" [compareWith]="compareByUuid" [attr.aria-label]="('wordForm.from' | transloco)">
+              <option [ngValue]="null" disabled>{{ 'wordForm.from' | transloco }}</option>
               @for (l of languages(); track l.uuid) {
               <option [ngValue]="l">{{ flags[l.name] }} {{ l.name }}</option>
               }
             </select>
             <button type="button" class="btn btn-sm btn-outline-secondary" (click)="swapLanguages()"
-              [disabled]="!form.value.language || !form.value.languageTo" title="Swap languages" aria-label="Swap languages">
+              [disabled]="!form.value.language || !form.value.languageTo" [title]="('wordForm.swap' | transloco)" [attr.aria-label]="('wordForm.swap' | transloco)">
               <i class="bi bi-arrow-left-right"></i>
             </button>
-            <select class="form-select form-select-sm" formControlName="languageTo" [compareWith]="compareByUuid" aria-label="To language">
-              <option [ngValue]="null" disabled>To</option>
+            <select class="form-select form-select-sm" formControlName="languageTo" [compareWith]="compareByUuid" [attr.aria-label]="('wordForm.to' | transloco)">
+              <option [ngValue]="null" disabled>{{ 'wordForm.to' | transloco }}</option>
               @for (l of languages(); track l.uuid) {
               <option [ngValue]="l">{{ flags[l.name] }} {{ l.name }}</option>
               }
@@ -36,15 +36,15 @@
 
           <!-- Sentence -->
           <label for="wordSentence" class="form-label small text-muted mb-1">
-            {{ flags[form.value.language?.name ?? ''] }} Sentence
+            {{ flags[form.value.language?.name ?? ''] }} {{ 'wordForm.sentence' | transloco }}
           </label>
           <div class="input-group">
             <input #sentenceInput id="wordSentence" type="text" class="form-control" autocomplete="off"
-              formControlName="sentence" placeholder="e.g. The cat sat on the mat"
+              formControlName="sentence" [placeholder]="('wordForm.sentencePlaceholder' | transloco)"
               [class.is-invalid]="sentenceIsInvalid"
               (keydown.enter)="onSentenceEnter($event)" (input)="clearMessage()" />
             <button type="button" class="btn btn-outline-secondary" (click)="translate()" [disabled]="!canTranslate"
-              title="Translate with AI" aria-label="Translate with AI">
+              [title]="('wordForm.translateAi' | transloco)" [attr.aria-label]="('wordForm.translateAi' | transloco)">
               @if (isTranslating()) {
               <span class="spinner-border spinner-border-sm" role="status"></span>
               } @else {
@@ -53,37 +53,37 @@
             </button>
           </div>
           @if (sentenceIsInvalid) {
-          <div class="small text-danger mt-1">Please enter a valid sentence.</div>
+          <div class="small text-danger mt-1">{{ 'wordForm.sentenceInvalid' | transloco }}</div>
           }
           <div class="form-text mt-1 mb-3">
             @if (isQuotaReached()) {
-            AI translation limit reached this month: type the translation yourself.
+            {{ 'wordForm.quotaReached' | transloco }}
             } @else {
-            Press Enter to translate it with AI.
+            {{ 'wordForm.translateHint' | transloco }}
             }
           </div>
 
           <!-- Translation -->
           <label for="wordTranslation" class="form-label small text-muted mb-1">
-            {{ flags[form.value.languageTo?.name ?? ''] }} Translation
+            {{ flags[form.value.languageTo?.name ?? ''] }} {{ 'wordForm.translation' | transloco }}
           </label>
           <input #translationInput id="wordTranslation" type="text" class="form-control" autocomplete="off"
-            formControlName="translation" placeholder="Edit if needed, Enter to save"
+            formControlName="translation" [placeholder]="('wordForm.translationPlaceholder' | transloco)"
             [class.is-invalid]="translationIsInvalid" />
           @if (translationIsInvalid) {
-          <div class="small text-danger mt-1">Please enter a valid translation.</div>
+          <div class="small text-danger mt-1">{{ 'wordForm.translationInvalid' | transloco }}</div>
           }
           @if (translateError()) {
           <div class="small text-danger mt-1">{{ translateError() }}</div>
           }
 
           <!-- Description -->
-          <label for="wordDescription" class="form-label small text-muted mb-1 mt-3">Description <span class="fw-normal">(optional)</span></label>
+          <label for="wordDescription" class="form-label small text-muted mb-1 mt-3">{{ 'wordForm.description' | transloco }} <span class="fw-normal">{{ 'wordForm.optional' | transloco }}</span></label>
           <input id="wordDescription" type="text" class="form-control" autocomplete="off" formControlName="description" />
 
           <!-- Tags -->
           <div class="d-flex align-items-center flex-wrap gap-1 mt-3">
-            <span class="small text-muted me-1">Tags</span>
+            <span class="small text-muted me-1">{{ 'wordForm.tags' | transloco }}</span>
             @for (tag of suggestedTags(); track tag.tag) {
             <button type="button" class="btn btn-sm rounded-pill"
               [class.btn-primary]="isTagSelected(tag)" [class.btn-outline-secondary]="!isTagSelected(tag)"
@@ -94,9 +94,9 @@
             <button type="button" class="btn btn-link btn-sm text-muted text-decoration-none"
               (click)="suggestTags()" [disabled]="isSuggestingTags() || !form.value.sentence?.trim() || !form.value.language">
               @if (isSuggestingTags()) {
-              <span class="spinner-border spinner-border-sm me-1" role="status"></span>Suggesting…
+              <span class="spinner-border spinner-border-sm me-1" role="status"></span>{{ 'wordForm.suggesting' | transloco }}
               } @else {
-              <i class="bi bi-stars me-1"></i>Suggest tags
+              <i class="bi bi-stars me-1"></i>{{ 'wordForm.suggestTags' | transloco }}
               }
             </button>
           </div>
@@ -108,12 +108,12 @@
               @if (isSubmitting()) {
               <span class="spinner-border spinner-border-sm me-1" role="status"></span>
               }
-              {{ isEdit() ? 'Update' : 'Save' }}
+              {{ (isEdit() ? 'wordForm.update' : 'wordForm.save') | transloco }}
             </button>
             @if (isEdit()) {
-            <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">Cancel</button>
+            <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">{{ 'wordForm.cancel' | transloco }}</button>
             }
-            <a routerLink="/word/list" class="btn btn-link text-muted text-decoration-none ms-auto">My words</a>
+            <a routerLink="/word/list" class="btn btn-link text-muted text-decoration-none ms-auto">{{ 'wordForm.myVocabulary' | transloco }}</a>
           </div>
 
           <!-- Feedback -->
@@ -121,7 +121,7 @@
           <div class="small mt-3" [class.text-danger]="isError()" [class.text-success]="!isError()">
             <i class="bi me-1" [class.bi-check-circle-fill]="!isError()" [class.bi-exclamation-triangle-fill]="isError()"></i>{{ message() }}
             @if (!isError() && lastSavedUuid()) {
-            <a [routerLink]="['/word', lastSavedUuid()]" class="link-success fw-semibold ms-1">View</a>
+            <a [routerLink]="['/word', lastSavedUuid()]" class="link-success fw-semibold ms-1">{{ 'wordForm.view' | transloco }}</a>
             }
           </div>
           }

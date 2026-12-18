@@ -18,11 +18,12 @@ import { UserLanguagesService } from '../../shared/service/user/user-languages.s
 import { TagService } from '../../shared/service/word/tag.service';
 import { TranslateService } from '../../shared/service/word/translate.service';
 import { LANGUAGE_FLAGS } from '../../shared/model/flag';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-word-create',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, RouterLink],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, TranslocoModule],
   templateUrl: './word-create-update.component.html',
 })
 export class WordCreateUpdateComponent {
@@ -33,6 +34,7 @@ export class WordCreateUpdateComponent {
   private readonly userLanguagesService = inject(UserLanguagesService);
   private readonly tagService = inject(TagService);
   private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -131,7 +133,7 @@ export class WordCreateUpdateComponent {
       },
       error: () => {
         this.isError.set(true);
-        this.message.set('Unable to load the sentence for editing.');
+        this.message.set(this.transloco.translate('wordForm.loadEditError'));
       },
     });
   }
@@ -150,7 +152,7 @@ export class WordCreateUpdateComponent {
       },
       error: () => {
         this.isError.set(true);
-        this.message.set('Unable to load language settings.');
+        this.message.set(this.transloco.translate('wordForm.loadLanguagesError'));
       },
     });
   }
@@ -210,14 +212,14 @@ export class WordCreateUpdateComponent {
       this.wordService.updateWord(this.uuid()!, word).subscribe({
         next: () => {
           this.isSubmitting.set(false);
-          this.setSuccessMessage('Sentence updated successfully!');
+          this.setSuccessMessage(this.transloco.translate('wordForm.updated'));
           setTimeout(() => this.router.navigate(['/word/list']), 900);
         },
         error: (error: HttpErrorResponse) => {
           this.isSubmitting.set(false);
           this.isError.set(true);
           const body = error.error;
-          this.message.set(body?.message ?? 'Something went wrong while updating.');
+          this.message.set(body?.message ?? this.transloco.translate('wordForm.updateError'));
         },
       });
       return;
@@ -227,7 +229,7 @@ export class WordCreateUpdateComponent {
       next: (response: HttpResponse<Word>) => {
         this.isSubmitting.set(false);
         if (response.status === 201) {
-          this.setSuccessMessage('Sentence added to your vocabulary!');
+          this.setSuccessMessage(this.transloco.translate('wordForm.added'));
           this.lastSavedUuid.set(response.body?.uuid ?? null);
           this.translatedFor = '';
           this.translateError.set(null);
@@ -246,7 +248,7 @@ export class WordCreateUpdateComponent {
         this.isSubmitting.set(false);
         this.isError.set(true);
         const body = error.error;
-        this.message.set(body?.message ?? 'Something went wrong.');
+        this.message.set(body?.message ?? this.transloco.translate('wordForm.saveError'));
       },
     });
   }
@@ -302,7 +304,7 @@ export class WordCreateUpdateComponent {
         },
         error: (err: HttpErrorResponse) => {
           this.isTranslating.set(false);
-          this.translateError.set(err.error?.message ?? 'AI translation failed. You can type the translation yourself.');
+          this.translateError.set(err.error?.message ?? this.transloco.translate('wordForm.translateError'));
           this.focusTranslation();
         },
       });

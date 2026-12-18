@@ -6,11 +6,11 @@
     <div class="form-check form-switch mb-0 me-1">
       <input class="form-check-input" type="checkbox" role="switch" id="filterMyLanguages"
         [(ngModel)]="filterMyLanguages" (change)="onLanguageFilterChange()" />
-      <label class="form-check-label small" for="filterMyLanguages">My languages</label>
+      <label class="form-check-label small" for="filterMyLanguages">{{ 'flashcard.myLanguages' | transloco }}</label>
     </div>
-    <span [appTooltip]="filterMyLanguages ? 'Uncheck My languages to edit' : ''">
+    <span [appTooltip]="filterMyLanguages ? ('flashcard.uncheckToEdit' | transloco) : ''">
       <select class="form-select form-select-sm" style="width: auto" [(ngModel)]="selectedLanguageUuid" (change)="onLanguageChange()" [disabled]="filterMyLanguages">
-        <option value="" disabled>From language</option>
+        <option value="" disabled>{{ 'flashcard.fromLanguage' | transloco }}</option>
         @for (lang of languages; track lang.uuid) {
         <option [value]="lang.uuid" [disabled]="lang.uuid === selectedLanguageToUuid">
           {{ flags[lang.name] }} {{ lang.name }}
@@ -19,9 +19,9 @@
       </select>
     </span>
     <i class="bi bi-arrow-right text-muted"></i>
-    <span [appTooltip]="filterMyLanguages ? 'Uncheck My languages to edit' : ''">
+    <span [appTooltip]="filterMyLanguages ? ('flashcard.uncheckToEdit' | transloco) : ''">
       <select class="form-select form-select-sm" style="width: auto" [(ngModel)]="selectedLanguageToUuid" (change)="onLanguageChange()" [disabled]="filterMyLanguages">
-        <option value="" disabled>To language</option>
+        <option value="" disabled>{{ 'flashcard.toLanguage' | transloco }}</option>
         @for (lang of languages; track lang.uuid) {
         <option [value]="lang.uuid" [disabled]="lang.uuid === selectedLanguageUuid">
           {{ flags[lang.name] }} {{ lang.name }}
@@ -36,7 +36,7 @@
   @if (state === 'loading') {
   <div class="text-center py-5">
     <div class="spinner-border text-primary" role="status"></div>
-    <p class="mt-3 text-muted">Loading flashcards...</p>
+    <p class="mt-3 text-muted">{{ 'flashcard.loading' | transloco }}</p>
   </div>
   }
 
@@ -45,9 +45,9 @@
   <div class="row justify-content-center">
     <div class="col-md-6 text-center py-5">
       <i class="bi bi-exclamation-triangle fs-1 text-danger"></i>
-      <h4 class="mt-3">Something went wrong</h4>
+      <h4 class="mt-3">{{ 'flashcard.errorTitle' | transloco }}</h4>
       <p class="text-danger">{{ error }}</p>
-      <button class="btn btn-outline-primary mt-2" (click)="retry()">Try Again</button>
+      <button class="btn btn-outline-primary mt-2" (click)="retry()">{{ 'flashcard.tryAgain' | transloco }}</button>
     </div>
   </div>
   }
@@ -57,23 +57,23 @@
   <div class="row justify-content-center">
     <div class="col-md-6 text-center py-5">
       <i class="bi bi-translate fs-1 text-muted"></i>
-      <h4 class="mt-3">Select your languages</h4>
-      <p class="text-muted">Choose the from and to languages above to start practicing.</p>
+      <h4 class="mt-3">{{ 'flashcard.selectLanguagesTitle' | transloco }}</h4>
+      <p class="text-muted">{{ 'flashcard.selectLanguagesText' | transloco }}</p>
     </div>
   </div>
   }
 
-  <!-- No words available -->
+  <!-- Nothing to review -->
   @if (state === 'no-words') {
   <div class="row justify-content-center">
     <div class="col-md-6 text-center py-5">
       <i class="bi bi-journal-x fs-1 text-muted"></i>
-      <h4 class="mt-3">No words to review</h4>
-      <p class="text-muted">Add some words to your vocabulary to start practicing.</p>
+      <h4 class="mt-3">{{ 'flashcard.emptyTitle' | transloco }}</h4>
+      <p class="text-muted">{{ 'flashcard.emptyText' | transloco }}</p>
       @if (error) {
       <p class="text-danger small">{{ error }}</p>
       }
-      <a routerLink="/word/new-word" class="btn btn-primary mt-2">Add Words</a>
+      <a routerLink="/word/new-word" class="btn btn-primary mt-2"><i class="bi bi-plus-lg me-1"></i>{{ 'flashcard.addSentences' | transloco }}</a>
     </div>
   </div>
   }
@@ -85,7 +85,7 @@
 
       <!-- Progress -->
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <span class="text-muted small">Card {{ currentIndex + 1 }} of {{ words.length }}</span>
+        <span class="text-muted small">{{ 'flashcard.cardProgress' | transloco: { current: currentIndex + 1, total: words.length } }}</span>
         <div class="d-flex gap-3 small">
           <span class="text-success"><i class="bi bi-check-circle-fill"></i> {{ rightCount }}</span>
           <span class="text-danger"><i class="bi bi-x-circle-fill"></i> {{ wrongCount }}</span>
@@ -101,12 +101,12 @@
       <div class="card border-0 shadow-sm mb-3">
         <div class="card-header bg-transparent border-0 px-4 pt-3 pb-0">
           @if (state === 'sentence') {
-          <span class="small text-muted">Do you know the translation?</span>
+          <span class="small text-muted">{{ 'flashcard.question' | transloco }}</span>
           } @else {
           @switch (lastResult) {
-            @case ('RIGHT') { <span class="badge rounded-pill bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle-fill me-1"></i>You knew it</span> }
-            @case ('WRONG') { <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis"><i class="bi bi-x-circle-fill me-1"></i>Not known</span> }
-            @case ('SKIP') { <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-skip-forward-fill me-1"></i>Skipped</span> }
+            @case ('RIGHT') { <span class="badge rounded-pill bg-success-subtle text-success-emphasis"><i class="bi bi-check-circle-fill me-1"></i>{{ 'flashcard.resultKnown' | transloco }}</span> }
+            @case ('WRONG') { <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis"><i class="bi bi-x-circle-fill me-1"></i>{{ 'flashcard.resultUnknown' | transloco }}</span> }
+            @case ('SKIP') { <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-skip-forward-fill me-1"></i>{{ 'flashcard.skipped' | transloco }}</span> }
           }
           }
         </div>
@@ -121,7 +121,7 @@
             <p class="fs-5 mb-0">{{ currentWord.translation }}</p>
             @if (hasDetails) {
             <button class="btn btn-link btn-sm text-muted text-decoration-none px-0 mt-2" (click)="toggleDetails()" [attr.aria-expanded]="showDetails" [disabled]="state !== 'translation'">
-              Details<i class="bi ms-1" [class.bi-chevron-down]="!showDetails" [class.bi-chevron-up]="showDetails"></i>
+              {{ 'flashcard.details' | transloco }}<i class="bi ms-1" [class.bi-chevron-down]="!showDetails" [class.bi-chevron-up]="showDetails"></i>
             </button>
             @if (showDetails) {
             <div class="mt-1">
@@ -145,22 +145,22 @@
           <div class="d-flex flex-wrap align-items-center gap-2">
           @if (state === 'sentence') {
           <button class="btn btn-danger px-4" (click)="answer('WRONG')">
-            <i class="bi bi-x-lg me-1"></i>I don't know
+            <i class="bi bi-x-lg me-1"></i>{{ 'flashcard.iDontKnow' | transloco }}
           </button>
           <button class="btn btn-success px-4" (click)="answer('RIGHT')">
-            <i class="bi bi-check-lg me-1"></i>I know
+            <i class="bi bi-check-lg me-1"></i>{{ 'flashcard.iKnow' | transloco }}
           </button>
           <button class="btn btn-link text-muted text-decoration-none" (click)="answer('SKIP')">
-            Skip<i class="bi bi-chevron-right ms-1"></i>
+            {{ 'flashcard.skip' | transloco }}<i class="bi bi-chevron-right ms-1"></i>
           </button>
           } @else {
           <button class="btn btn-primary px-4" (click)="next()">
-            {{ currentIndex + 1 >= words.length ? 'Finish' : 'Next' }}@if (!isPaused) {<span class="opacity-75 ms-1">({{ secondsLeft }})</span>}<i class="bi bi-arrow-right ms-1"></i>
+            {{ (currentIndex + 1 >= words.length ? 'flashcard.finish' : 'flashcard.next') | transloco }}@if (!isPaused) {<span class="opacity-75 ms-1">({{ secondsLeft }})</span>}<i class="bi bi-arrow-right ms-1"></i>
           </button>
-          <button class="btn btn-outline-secondary" (click)="togglePause()" [title]="isPaused ? 'Resume auto-next' : 'Pause auto-next'" [attr.aria-label]="isPaused ? 'Resume auto-next' : 'Pause auto-next'">
+          <button class="btn btn-outline-secondary" (click)="togglePause()" [title]="(isPaused ? 'flashcard.resume' : 'flashcard.pause') | transloco" [attr.aria-label]="(isPaused ? 'flashcard.resume' : 'flashcard.pause') | transloco">
             <i class="bi" [class.bi-pause-fill]="!isPaused" [class.bi-play-fill]="isPaused"></i>
           </button>
-          <a class="btn btn-link text-muted ms-auto" [routerLink]="['/word', currentWord.uuid]" target="_blank" rel="noopener" (click)="pause()" title="Open word page" aria-label="Open word page">
+          <a class="btn btn-link text-muted ms-auto" [routerLink]="['/word', currentWord.uuid]" target="_blank" rel="noopener" (click)="pause()" [title]="('flashcard.openPage' | transloco)" [attr.aria-label]="('flashcard.openPage' | transloco)">
             <i class="bi bi-box-arrow-up-right"></i>
           </a>
           }
@@ -181,36 +181,36 @@
   <div class="row justify-content-center">
     <div class="col-md-6 text-center py-4">
       <div class="display-1">{{ resultTier.emoji }}</div>
-      <h3 class="fw-bold mt-2">{{ resultTier.title }}</h3>
-      <p class="text-muted mb-1">{{ resultTier.message }}</p>
-      <p class="mb-0">You got <strong>{{ rightCount }}</strong> of {{ words.length }} right.</p>
+      <h3 class="fw-bold mt-2">{{ 'flashcardResult.' + resultTier.key + '.title' | transloco }}</h3>
+      <p class="text-muted mb-1">{{ 'flashcardResult.' + resultTier.key + '.message' | transloco }}</p>
+      <p class="mb-0">{{ 'flashcard.score' | transloco: { right: rightCount, total: words.length } }}</p>
 
       <div class="row g-3 my-3">
         <div class="col-4">
           <div class="card border-0 bg-success bg-opacity-10 py-3">
             <div class="fs-2 fw-bold text-success">{{ rightCount }}</div>
-            <div class="small text-muted">Right</div>
+            <div class="small text-muted">{{ 'flashcard.right' | transloco }}</div>
           </div>
         </div>
         <div class="col-4">
           <div class="card border-0 bg-danger bg-opacity-10 py-3">
             <div class="fs-2 fw-bold text-danger">{{ wrongCount }}</div>
-            <div class="small text-muted">Wrong</div>
+            <div class="small text-muted">{{ 'flashcard.wrong' | transloco }}</div>
           </div>
         </div>
         <div class="col-4">
           <div class="card border-0 bg-secondary bg-opacity-10 py-3">
             <div class="fs-2 fw-bold text-secondary">{{ skipCount }}</div>
-            <div class="small text-muted">Skipped</div>
+            <div class="small text-muted">{{ 'flashcard.skipped' | transloco }}</div>
           </div>
         </div>
       </div>
 
       <div class="d-flex gap-2 justify-content-center mt-4">
         <button class="btn btn-primary" (click)="restart()">
-          <i class="bi bi-arrow-clockwise me-2"></i>Practice Again
+          <i class="bi bi-arrow-clockwise me-2"></i>{{ 'flashcard.practiceAgain' | transloco }}
         </button>
-        <a routerLink="/word/list" class="btn btn-outline-secondary">Back to Words</a>
+        <a routerLink="/word/list" class="btn btn-outline-secondary">{{ 'flashcard.backToVocabulary' | transloco }}</a>
       </div>
     </div>
   </div>
