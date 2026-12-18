@@ -73,7 +73,9 @@
           @for (word of words; track word.uuid) {
           <tr>
             <td>
-              {{ word.sentence }}
+              <a [routerLink]="['/word', word.uuid]"
+                class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-75-hover"
+                title="View details">{{ word.sentence }}</a>
               <div class="d-sm-none text-body-secondary small mt-1">{{ word.translation }}</div>
               @if (word.tags?.length) {
                 <div class="d-none d-sm-flex flex-wrap gap-1 mt-1">

@@ -31,7 +31,8 @@
       "subtitle": "Tre semplici passi per costruire il tuo vocabolario",
       "organize": {
         "title": "Organizza",
-        "description": "Tieni le parole in ordine come un quaderno — ma più smart, ricercabile e sempre con te."
+        "description": "Tieni le parole in ordine come un quaderno — ma più smart, ricercabile e sempre con te.",
+        "myWords": "Le mie parole →"
       },
       "learn": {
         "title": "Impara",
@@ -39,9 +40,11 @@
         "practiceNow": "Allenati ora →",
         "tryDemo": "Prova la demo →"
       },
-      "grow": {
-        "title": "Cresci",
-        "description": "Monitora i progressi in più lingue e festeggia i tuoi traguardi."
+      "add": {
+        "title": "Aggiungi",
+        "description": "Salva nuove parole e ottieni subito la traduzione con l'AI.",
+        "addWord": "Aggiungi una parola →",
+        "createAccount": "Crea un account →"
       }
     },
     "cta": {
@@ -65,13 +68,27 @@
     "createFreeAccount": "Crea un account gratuito",
     "change": "Cambia",
     "cardProgress": "Scheda {{ current }} di {{ total }}",
-    "tapHint": "Tocca la scheda per vedere la traduzione",
+    "question": "Conosci la traduzione?",
+    "iKnow": "La so",
+    "iDontKnow": "Non la so",
+    "resultKnown": "La sapevi",
+    "resultUnknown": "Segnata come non saputa",
+    "next": "Avanti",
+    "finish": "Fine",
+    "pause": "Metti in pausa l'avanzamento automatico",
+    "resume": "Riprendi l'avanzamento automatico",
     "skip": "Salta",
     "right": "Corretto",
     "wrong": "Sbagliato",
     "skipped": "Saltati",
-    "sessionComplete": "Sessione completata!",
-    "reviewed": "Hai rivisto {{ total }} parole:",
+    "result": {
+      "score": "Hai indovinato {{ right }} su {{ total }} ·",
+      "perfect": { "title": "Sei un mito!", "message": "Un giro perfetto: tutte giuste." },
+      "great": { "title": "Eccellente!", "message": "Quasi perfetto. Ne mancano solo un paio." },
+      "good": { "title": "Ottimo lavoro", "message": "Buoni progressi. Continua così." },
+      "fair": { "title": "Ci sei quasi", "message": "Sei a metà strada. Un altro giro ti aiuterà a ricordarle." },
+      "poor": { "title": "Continua a esercitarti", "message": "Giro difficile, ma ogni ripasso conta. Riprova!" }
+    },
     "practiceAgain": "Pratica di nuovo",
     "changeLanguages": "Cambia lingue",
     "ctaTitle": "Pratica con il tuo vocabolario",

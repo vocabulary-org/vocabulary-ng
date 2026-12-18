@@ -31,7 +31,8 @@
       "subtitle": "Tres sencillos pasos para construir tu vocabulario",
       "organize": {
         "title": "Organiza",
-        "description": "Mantén las palabras ordenadas como en un cuaderno — pero más inteligente, buscable y siempre contigo."
+        "description": "Mantén las palabras ordenadas como en un cuaderno — pero más inteligente, buscable y siempre contigo.",
+        "myWords": "Mis palabras →"
       },
       "learn": {
         "title": "Aprende",
@@ -39,9 +40,11 @@
         "practiceNow": "Practicar ahora →",
         "tryDemo": "Probar la demo →"
       },
-      "grow": {
-        "title": "Crece",
-        "description": "Sigue tu progreso en varios idiomas y celebra tus logros."
+      "add": {
+        "title": "Añade",
+        "description": "Guarda palabras nuevas y obtén su traducción al instante con IA.",
+        "addWord": "Añadir una palabra →",
+        "createAccount": "Crear una cuenta →"
       }
     },
     "cta": {
@@ -65,13 +68,27 @@
     "createFreeAccount": "Crea una cuenta gratuita",
     "change": "Cambiar",
     "cardProgress": "Tarjeta {{ current }} de {{ total }}",
-    "tapHint": "Toca la tarjeta para ver la traducción",
+    "question": "¿Conoces la traducción?",
+    "iKnow": "La sé",
+    "iDontKnow": "No la sé",
+    "resultKnown": "La sabías",
+    "resultUnknown": "Marcada como no sabida",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "pause": "Pausar avance automático",
+    "resume": "Reanudar avance automático",
     "skip": "Saltar",
     "right": "Correcto",
     "wrong": "Incorrecto",
     "skipped": "Omitidas",
-    "sessionComplete": "¡Sesión completada!",
-    "reviewed": "Repasaste {{ total }} palabras:",
+    "result": {
+      "score": "Acertaste {{ right }} de {{ total }} ·",
+      "perfect": { "title": "¡Eres genial!", "message": "Una ronda perfecta: todas correctas." },
+      "great": { "title": "¡Excelente!", "message": "Casi perfecto. Solo te faltan un par." },
+      "good": { "title": "Buen trabajo", "message": "Buen progreso. Sigue así." },
+      "fair": { "title": "Vas por buen camino", "message": "Vas por la mitad. Otra ronda te ayudará a recordarlas." },
+      "poor": { "title": "Sigue practicando", "message": "Ronda difícil, pero cada repaso cuenta. ¡Inténtalo de nuevo!" }
+    },
     "practiceAgain": "Practicar de nuevo",
     "changeLanguages": "Cambiar idiomas",
     "ctaTitle": "Practica con tu propio vocabulario",
