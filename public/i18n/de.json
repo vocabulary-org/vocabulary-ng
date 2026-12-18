@@ -16,8 +16,9 @@
   "landing": {
     "hero": {
       "title": "Vocabulary Builder",
-      "subtitle": "Das Beste aus traditionellen Vokabelheften — jetzt digital.",
-      "description": "Organisiere, lerne und festige neue Wörter mit der Kraft interaktiver Lernkarten.",
+      "aiBadge": "KI-gestützte Übersetzungen",
+      "subtitle": "Dein persönliches Vokabelheft, verstärkt durch KI.",
+      "description": "Füge Wörter in jeder Sprache hinzu und lass sie sofort von KI übersetzen, ordne sie mit Tags und präge sie dir mit interaktiven Lernkarten ein.",
       "myWords": "Meine Wörter",
       "flashcards": "Lernkarten",
       "getStarted": "Jetzt starten",
@@ -28,33 +29,37 @@
     },
     "features": {
       "title": "So funktioniert es",
-      "subtitle": "Drei einfache Schritte zum Aufbau deines Wortschatzes",
+      "subtitle": "Drei einfache Schritte – die KI übernimmt die schwere Arbeit",
       "organize": {
         "title": "Organisieren",
+        "label": "Tags & Suche",
         "description": "Halte Wörter ordentlich wie in einem Heft — nur smarter, durchsuchbar und immer dabei.",
-        "myWords": "Meine Wörter →"
+        "myWords": "Meine Wörter →",
+        "createAccount": "Konto erstellen →"
       },
       "learn": {
         "title": "Lernen",
-        "description": "Nutze Lernkarten und Spaced Repetition, um neue Wörter langfristig zu behalten.",
+        "label": "Smartes Wiederholen",
+        "description": "Übe mit Lernkarten, die neue Wörter zuerst zeigen und ältere nach einer Pause zurückbringen.",
         "practiceNow": "Jetzt üben →",
         "tryDemo": "Demo ausprobieren →"
       },
       "add": {
         "title": "Hinzufügen",
-        "description": "Speichere neue Wörter und lass sie sofort per KI übersetzen.",
+        "label": "KI-gestützt",
+        "description": "Gib ein Wort oder einen Satz ein und die KI übersetzt es sofort. Kein Wörterbuch nötig.",
         "addWord": "Wort hinzufügen →",
         "createAccount": "Konto erstellen →"
       }
     },
     "cta": {
       "title": "Bereit, deinen Wortschatz zu erweitern?",
-      "subtitle": "Kostenlos registrieren und noch heute loslegen.",
+      "subtitle": "Melde dich kostenlos an und lass dir von KI beim Aufbau deines Wortschatzes helfen.",
       "createAccount": "Konto erstellen"
     },
     "deutsch": {
       "title": "Deutsch kostenlos üben",
-      "subtitle": "Deutsche Nomen üben — Artikel und Pluralformen. Kein Konto nötig.",
+      "subtitle": "Übe deutsche Substantive – Artikel und Pluralformen, mit KI-generierten Beispielsätzen. Kein Konto nötig.",
       "cta": "Deutsch lernen"
     }
   },
@@ -142,8 +147,9 @@
     "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
     "creating": "Konto wird erstellt...",
     "submit": "Registrieren",
-    "orSkip": "Oder direkt einloggen ohne Registrierung",
-    "loginGoogle": "Mit Google anmelden",
+    "loginGoogle": "Weiter mit Google",
+    "googleHint": "Am schnellsten: Nutze dein Gmail-Konto, ohne Formular und ohne Passwort.",
+    "orEmail": "oder mit E-Mail registrieren",
     "successMessage": "✅ Überprüfe deine E-Mail, um die Registrierung abzuschließen.",
     "errorMessage": "❌ Etwas ist schiefgelaufen."
   },

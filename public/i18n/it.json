@@ -16,8 +16,9 @@
   "landing": {
     "hero": {
       "title": "Vocabulary Builder",
-      "subtitle": "L'essenza del vocabolario cartaceo tradizionale in formato digitale.",
-      "description": "Organizza, impara e consolida nuove parole con la potenza delle flashcard interattive.",
+      "aiBadge": "Traduzioni con l'AI",
+      "subtitle": "Il tuo quaderno di vocaboli personale, potenziato dall'AI.",
+      "description": "Aggiungi parole in qualsiasi lingua e lascia che l'AI le traduca all'istante, tienile in ordine con i tag e fissale in memoria con le flashcard interattive.",
       "myWords": "Le mie parole",
       "flashcards": "Flashcard",
       "getStarted": "Inizia ora",
@@ -28,33 +29,37 @@
     },
     "features": {
       "title": "Come funziona",
-      "subtitle": "Tre semplici passi per costruire il tuo vocabolario",
+      "subtitle": "Tre semplici passi, con l'AI che fa il lavoro pesante",
       "organize": {
         "title": "Organizza",
+        "label": "Tag e ricerca",
         "description": "Tieni le parole in ordine come un quaderno — ma più smart, ricercabile e sempre con te.",
-        "myWords": "Le mie parole →"
+        "myWords": "Le mie parole →",
+        "createAccount": "Crea un account →"
       },
       "learn": {
         "title": "Impara",
-        "description": "Usa le flashcard e la ripetizione spaziata per memorizzare nuove parole a lungo termine.",
+        "label": "Ripasso intelligente",
+        "description": "Allenati con flashcard che danno priorità alle parole nuove e ripropongono le altre dopo una pausa.",
         "practiceNow": "Allenati ora →",
         "tryDemo": "Prova la demo →"
       },
       "add": {
         "title": "Aggiungi",
-        "description": "Salva nuove parole e ottieni subito la traduzione con l'AI.",
+        "label": "Con l'AI",
+        "description": "Scrivi una parola o una frase e l'AI la traduce all'istante. Niente dizionario.",
         "addWord": "Aggiungi una parola →",
         "createAccount": "Crea un account →"
       }
     },
     "cta": {
       "title": "Pronto ad arricchire il tuo vocabolario?",
-      "subtitle": "Registrati gratis e inizia ad imparare oggi.",
+      "subtitle": "Iscriviti gratis e lascia che l'AI ti aiuti a costruire il tuo vocabolario.",
       "createAccount": "Crea account"
     },
     "deutsch": {
       "title": "Pratica il tedesco gratis",
-      "subtitle": "Pratica i sostantivi tedeschi — articoli e plurali. Senza account.",
+      "subtitle": "Allenati con i sostantivi tedeschi — articoli e plurali, con frasi di esempio generate dall'AI. Nessun account richiesto.",
       "cta": "Impara il tedesco"
     }
   },
@@ -142,8 +147,9 @@
     "emailInvalid": "Inserisci un indirizzo e-mail valido",
     "creating": "Creazione account in corso...",
     "submit": "Registrati",
-    "orSkip": "Oppure accedi direttamente senza registrarti",
-    "loginGoogle": "Accedi con Google",
+    "loginGoogle": "Continua con Google",
+    "googleHint": "Il modo più veloce: usa il tuo account Gmail, niente moduli e nessuna password da ricordare.",
+    "orEmail": "oppure registrati con l'email",
     "successMessage": "✅ Controlla la tua email per completare la registrazione.",
     "errorMessage": "❌ Qualcosa è andato storto."
   },

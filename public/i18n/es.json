@@ -16,8 +16,9 @@
   "landing": {
     "hero": {
       "title": "Vocabulary Builder",
-      "subtitle": "La esencia del vocabulario tradicional en papel, ahora en formato digital.",
-      "description": "Organiza, aprende y refuerza nuevas palabras con el poder de las tarjetas interactivas.",
+      "aiBadge": "Traducciones con IA",
+      "subtitle": "Tu cuaderno de vocabulario personal, impulsado por IA.",
+      "description": "Añade palabras en cualquier idioma y deja que la IA las traduzca al instante, mantenlas ordenadas con etiquetas y fíjalas con tarjetas interactivas.",
       "myWords": "Mis palabras",
       "flashcards": "Tarjetas",
       "getStarted": "Comenzar",
@@ -28,33 +29,37 @@
     },
     "features": {
       "title": "Cómo funciona",
-      "subtitle": "Tres sencillos pasos para construir tu vocabulario",
+      "subtitle": "Tres sencillos pasos, con la IA haciendo el trabajo pesado",
       "organize": {
         "title": "Organiza",
+        "label": "Etiquetas y búsqueda",
         "description": "Mantén las palabras ordenadas como en un cuaderno — pero más inteligente, buscable y siempre contigo.",
-        "myWords": "Mis palabras →"
+        "myWords": "Mis palabras →",
+        "createAccount": "Crear una cuenta →"
       },
       "learn": {
         "title": "Aprende",
-        "description": "Usa tarjetas y repetición espaciada para fijar nuevas palabras en la memoria a largo plazo.",
+        "label": "Repaso inteligente",
+        "description": "Practica con tarjetas que priorizan las palabras nuevas y te devuelven las antiguas tras una pausa.",
         "practiceNow": "Practicar ahora →",
         "tryDemo": "Probar la demo →"
       },
       "add": {
         "title": "Añade",
-        "description": "Guarda palabras nuevas y obtén su traducción al instante con IA.",
+        "label": "Con IA",
+        "description": "Escribe una palabra o frase y la IA la traduce al instante. Sin diccionario.",
         "addWord": "Añadir una palabra →",
         "createAccount": "Crear una cuenta →"
       }
     },
     "cta": {
       "title": "¿Listo para ampliar tu vocabulario?",
-      "subtitle": "Regístrate gratis y empieza a aprender hoy.",
+      "subtitle": "Únete gratis y deja que la IA te ayude a construir tu vocabulario.",
       "createAccount": "Crear cuenta"
     },
     "deutsch": {
       "title": "Practica alemán gratis",
-      "subtitle": "Practica sustantivos alemanes — artículos y plurales. Sin cuenta.",
+      "subtitle": "Practica sustantivos alemanes: artículos y plurales, con frases de ejemplo generadas por IA. Sin necesidad de cuenta.",
       "cta": "Aprender alemán"
     }
   },
@@ -142,8 +147,9 @@
     "emailInvalid": "Por favor, introduce un correo electrónico válido",
     "creating": "Creando tu cuenta...",
     "submit": "Registrarse",
-    "orSkip": "O inicia sesión directamente sin registrarte",
-    "loginGoogle": "Iniciar sesión con Google",
+    "loginGoogle": "Continuar con Google",
+    "googleHint": "La forma más rápida: usa tu cuenta de Gmail, sin formularios ni contraseñas que recordar.",
+    "orEmail": "o regístrate con tu email",
     "successMessage": "✅ Revisa tu correo para completar el registro.",
     "errorMessage": "❌ Algo salió mal."
   },
