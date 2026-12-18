@@ -31,7 +31,8 @@
       "subtitle": "Tres sencillos pasos para construir tu vocabulario",
       "organize": {
         "title": "Organiza",
-        "description": "Mantén las palabras ordenadas como en un cuaderno — pero más inteligente, buscable y siempre contigo."
+        "description": "Mantén las palabras ordenadas como en un cuaderno — pero más inteligente, buscable y siempre contigo.",
+        "myWords": "Mis palabras →"
       },
       "learn": {
         "title": "Aprende",
@@ -39,9 +40,11 @@
         "practiceNow": "Practicar ahora →",
         "tryDemo": "Probar la demo →"
       },
-      "grow": {
-        "title": "Crece",
-        "description": "Sigue tu progreso en varios idiomas y celebra tus logros."
+      "add": {
+        "title": "Añade",
+        "description": "Guarda palabras nuevas y obtén su traducción al instante con IA.",
+        "addWord": "Añadir una palabra →",
+        "createAccount": "Crear una cuenta →"
       }
     },
     "cta": {

@@ -31,7 +31,8 @@
       "subtitle": "Three simple steps to build your vocabulary",
       "organize": {
         "title": "Organize",
-        "description": "Keep words tidy like a notebook — only smarter, searchable, and always with you."
+        "description": "Keep words tidy like a notebook — only smarter, searchable, and always with you.",
+        "myWords": "My words →"
       },
       "learn": {
         "title": "Learn",
@@ -39,9 +40,11 @@
         "practiceNow": "Practice now →",
         "tryDemo": "Try the demo →"
       },
-      "grow": {
-        "title": "Grow",
-        "description": "Track progress across multiple languages and celebrate your milestones."
+      "add": {
+        "title": "Add",
+        "description": "Save new words and get them translated instantly with AI.",
+        "addWord": "Add a word →",
+        "createAccount": "Create an account →"
       }
     },
     "cta": {

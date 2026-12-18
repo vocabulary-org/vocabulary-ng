@@ -31,7 +31,8 @@
       "subtitle": "Drei einfache Schritte zum Aufbau deines Wortschatzes",
       "organize": {
         "title": "Organisieren",
-        "description": "Halte Wörter ordentlich wie in einem Heft — nur smarter, durchsuchbar und immer dabei."
+        "description": "Halte Wörter ordentlich wie in einem Heft — nur smarter, durchsuchbar und immer dabei.",
+        "myWords": "Meine Wörter →"
       },
       "learn": {
         "title": "Lernen",
@@ -39,9 +40,11 @@
         "practiceNow": "Jetzt üben →",
         "tryDemo": "Demo ausprobieren →"
       },
-      "grow": {
-        "title": "Wachsen",
-        "description": "Verfolge deinen Fortschritt in mehreren Sprachen und feiere deine Meilensteine."
+      "add": {
+        "title": "Hinzufügen",
+        "description": "Speichere neue Wörter und lass sie sofort per KI übersetzen.",
+        "addWord": "Wort hinzufügen →",
+        "createAccount": "Konto erstellen →"
       }
     },
     "cta": {

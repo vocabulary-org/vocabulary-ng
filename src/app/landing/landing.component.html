@@ -64,52 +64,66 @@
     <p class="text-center text-body-secondary mb-3 mb-md-5">{{ 'landing.features.subtitle' | transloco }}</p>
     <div class="row g-2 g-md-4">
       <div class="col-4">
-        <div class="card shadow-sm border-0 bg-light text-center">
+        <div class="card shadow-sm border-0 text-start" style="background: rgba(220, 53, 69, 0.06);">
           <div class="card-body py-2 py-md-4 px-2 px-md-3 feature-toggle"
-               data-bs-toggle="collapse" data-bs-target="#organizeDesc" aria-expanded="false">
-            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
-              <i class="bi bi-book-half text-primary" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
+               data-bs-toggle="collapse" data-bs-target="#addDesc" aria-expanded="false">
+            <div class="text-center">
+              <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
+                <i class="bi bi-stars text-danger" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
+              </div>
             </div>
-            <h6 class="fw-semibold mb-0">{{ 'landing.features.organize.title' | transloco }}</h6>
+            <h6 class="fw-semibold mb-0">{{ 'landing.features.add.title' | transloco }}</h6>
             <i class="bi bi-chevron-down chevron d-md-none small text-body-secondary"></i>
           </div>
-          <div class="collapse d-md-block px-2 pb-2" id="organizeDesc">
-            <p class="text-body-secondary mb-0 small">{{ 'landing.features.organize.description' | transloco }}</p>
+          <div class="collapse d-md-block px-2 px-md-3 pb-2 pb-md-3" id="addDesc">
+            <p class="text-body-secondary mb-1 small">{{ 'landing.features.add.description' | transloco }}</p>
+            @if (authenticated) {
+              <a routerLink="/word/new-word" class="small fw-semibold text-danger">{{ 'landing.features.add.addWord' | transloco }}</a>
+            } @else {
+              <a routerLink="/register" class="small fw-semibold text-danger">{{ 'landing.features.add.createAccount' | transloco }}</a>
+            }
           </div>
         </div>
       </div>
       <div class="col-4">
-        <div class="card shadow-sm border-0 text-center" style="background: rgba(25, 135, 84, 0.06);">
+        <div class="card shadow-sm border-0 bg-light text-start">
+          <div class="card-body py-2 py-md-4 px-2 px-md-3 feature-toggle"
+               data-bs-toggle="collapse" data-bs-target="#organizeDesc" aria-expanded="false">
+            <div class="text-center">
+              <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
+                <i class="bi bi-journal-bookmark-fill text-primary" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
+              </div>
+            </div>
+            <h6 class="fw-semibold mb-0">{{ 'landing.features.organize.title' | transloco }}</h6>
+            <i class="bi bi-chevron-down chevron d-md-none small text-body-secondary"></i>
+          </div>
+          <div class="collapse d-md-block px-2 px-md-3 pb-2 pb-md-3" id="organizeDesc">
+            <p class="text-body-secondary small" [class.mb-1]="authenticated" [class.mb-0]="!authenticated">{{ 'landing.features.organize.description' | transloco }}</p>
+            @if (authenticated) {
+              <a routerLink="/word/list" class="small fw-semibold text-primary">{{ 'landing.features.organize.myWords' | transloco }}</a>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card shadow-sm border-0 text-start" style="background: rgba(25, 135, 84, 0.06);">
           <div class="card-body py-2 py-md-4 px-2 px-md-3 feature-toggle"
                data-bs-toggle="collapse" data-bs-target="#learnDesc" aria-expanded="false">
-            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
-              <i class="bi bi-lightning-charge text-success" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
+            <div class="text-center">
+              <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
+                <i class="bi bi-layers-fill text-success" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
+              </div>
             </div>
             <h6 class="fw-semibold mb-0">{{ 'landing.features.learn.title' | transloco }}</h6>
             <i class="bi bi-chevron-down chevron d-md-none small text-body-secondary"></i>
           </div>
-          <div class="collapse d-md-block px-2 pb-2" id="learnDesc">
+          <div class="collapse d-md-block px-2 px-md-3 pb-2 pb-md-3" id="learnDesc">
             <p class="text-body-secondary mb-1 small">{{ 'landing.features.learn.description' | transloco }}</p>
             @if (authenticated) {
               <a routerLink="/flashcard" class="small fw-semibold text-success">{{ 'landing.features.learn.practiceNow' | transloco }}</a>
             } @else {
               <a routerLink="/demo" class="small fw-semibold text-success">{{ 'landing.features.learn.tryDemo' | transloco }}</a>
             }
-          </div>
-        </div>
-      </div>
-      <div class="col-4">
-        <div class="card shadow-sm border-0 text-center" style="background: rgba(220, 53, 69, 0.06);">
-          <div class="card-body py-2 py-md-4 px-2 px-md-3 feature-toggle"
-               data-bs-toggle="collapse" data-bs-target="#growDesc" aria-expanded="false">
-            <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-1 mb-md-3" style="width: clamp(40px, 8vw, 64px); height: clamp(40px, 8vw, 64px);">
-              <i class="bi bi-globe text-danger" style="font-size: clamp(1rem, 3vw, 1.5rem);"></i>
-            </div>
-            <h6 class="fw-semibold mb-0">{{ 'landing.features.grow.title' | transloco }}</h6>
-            <i class="bi bi-chevron-down chevron d-md-none small text-body-secondary"></i>
-          </div>
-          <div class="collapse d-md-block px-2 pb-2" id="growDesc">
-            <p class="text-body-secondary mb-0 small">{{ 'landing.features.grow.description' | transloco }}</p>
           </div>
         </div>
       </div>
