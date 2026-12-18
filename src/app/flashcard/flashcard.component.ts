@@ -11,7 +11,9 @@ import { WordView, WordReviewResultType } from '../shared/model/flashcard.model'
 import { ResultTier, resultTierFor } from '../shared/model/flashcard-result';
 import { Language } from '../shared/model/language';
 import { LANGUAGE_FLAGS } from '../shared/model/flag';
+import { FIRST_SESSION_DONE_KEY } from '../getting-started/getting-started.component';
 import { TooltipDirective } from '../shared/directive/tooltip.directive';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 /** Time the revealed card stays on screen before moving to the next one. */
 const AUTO_NEXT_MS = 6000;
@@ -27,13 +29,14 @@ interface ReviewEntry {
 @Component({
   selector: 'app-flashcard',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule, TooltipDirective],
+  imports: [CommonModule, RouterLink, FormsModule, TooltipDirective, TranslocoModule],
   templateUrl: './flashcard.component.html',
 })
 export class FlashcardComponent implements OnInit, OnDestroy {
   private readonly flashcardService = inject(FlashcardService);
   private readonly userLanguagesService = inject(UserLanguagesService);
   private readonly wordService = inject(WordService);
+  private readonly transloco = inject(TranslocoService);
   private readonly languagesStore = inject(LanguagesStore);
 
   readonly flags = LANGUAGE_FLAGS;
@@ -109,7 +112,7 @@ export class FlashcardComponent implements OnInit, OnDestroy {
         this.loadWords();
       },
       error: () => {
-        this.error = 'Could not load settings. Please try again.';
+        this.error = this.transloco.translate('flashcard.loadSettingsError');
         this.state = 'error';
       },
     });
@@ -155,7 +158,7 @@ export class FlashcardComponent implements OnInit, OnDestroy {
         this.loadDetails(words);
       },
       error: () => {
-        this.error = 'Could not load words. Please try again.';
+        this.error = this.transloco.translate('flashcard.loadWordsError');
         this.state = 'no-words';
       },
     });
@@ -198,7 +201,7 @@ export class FlashcardComponent implements OnInit, OnDestroy {
     this.flashcardService.review(word.uuid, result).subscribe({
       next: () => this.reviewed.push({ word, result }),
       error: () => {
-        this.error = 'Could not save review. Please try again.';
+        this.error = this.transloco.translate('flashcard.saveReviewError');
       },
     });
   }
@@ -212,6 +215,7 @@ export class FlashcardComponent implements OnInit, OnDestroy {
 
     if (this.currentIndex + 1 >= this.words.length) {
       this.state = 'complete';
+      localStorage.setItem(FIRST_SESSION_DONE_KEY, '1');
     } else {
       this.currentIndex++;
       this.state = 'sentence';

@@ -20,9 +20,13 @@ export class UserService {
     if (turnstileToken) {
       headers['CF-Turnstile-Response'] = turnstileToken;
     }
+    // Workaround: the API's KeycloakUser has a primitive `boolean isAdmin`, and since the
+    // Spring Boot 4 / Jackson 3 upgrade a missing primitive fails the request with
+    // 400 "Failed to read request". Remove once the API no longer requires the field.
+    const body = { ...user, isAdmin: false };
     return this.http.post<User>(
       `${this.apiUrl}`,
-      user,
+      body,
       { observe: 'response', headers }
     );
   }

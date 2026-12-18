@@ -8,7 +8,7 @@
 
             
             <div class="d-flex align-items-center justify-content-between mb-4">
-              <h5 class="mb-0 fw-bold text-body-secondary">Word Details</h5>
+              <h5 class="mb-0 fw-bold text-body-secondary">{{ 'wordDetail.title' | transloco }}</h5>
               <div class="d-flex gap-2">
                 <span class="badge bg-primary-subtle text-primary-emphasis fs-6">
                   {{ flags[word.language.name] }} {{ word.language.name }}
@@ -25,7 +25,7 @@
               <div class="col-md-6">
                 <div class="card bg-light border-0 h-100">
                   <div class="card-body">
-                    <p class="text-body-secondary small mb-1">Sentence</p>
+                    <p class="text-body-secondary small mb-1">{{ 'wordDetail.sentence' | transloco }}</p>
                     <p class="fs-4 fw-semibold mb-0">{{ word.sentence }}</p>
                   </div>
                 </div>
@@ -33,7 +33,7 @@
               <div class="col-md-6">
                 <div class="card bg-light border-0 h-100">
                   <div class="card-body">
-                    <p class="text-body-secondary small mb-1">Translation</p>
+                    <p class="text-body-secondary small mb-1">{{ 'wordDetail.translation' | transloco }}</p>
                     <p class="fs-4 fw-semibold mb-0">{{ word.translation }}</p>
                   </div>
                 </div>
@@ -44,7 +44,7 @@
             @if (word.description.trim()) {
               <div class="card bg-light border-0 mb-3">
                 <div class="card-body">
-                  <p class="text-body-secondary small mb-1">Description</p>
+                  <p class="text-body-secondary small mb-1">{{ 'wordDetail.description' | transloco }}</p>
                   <p class="mb-0">{{ word.description }}</p>
                 </div>
               </div>
@@ -64,10 +64,10 @@
             
             <div class="d-flex gap-2 mt-4">
               <a [routerLink]="['/word/edit', word.uuid]" class="btn btn-warning btn-sm">
-                <i class="bi bi-pencil me-1"></i>Edit
+                <i class="bi bi-pencil me-1"></i>{{ 'wordDetail.edit' | transloco }}
               </a>
               <a routerLink="/word/list" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-arrow-left me-1"></i>Back to list
+                <i class="bi bi-arrow-left me-1"></i>{{ 'wordDetail.back' | transloco }}
               </a>
             </div>
 
@@ -76,7 +76,7 @@
       } @else {
         <div class="text-center py-5">
           <div class="spinner-border text-primary" role="status"></div>
-          <p class="mt-2 text-body-secondary">Loading word details...</p>
+          <p class="mt-2 text-body-secondary">{{ 'wordDetail.loading' | transloco }}</p>
         </div>
       }
 

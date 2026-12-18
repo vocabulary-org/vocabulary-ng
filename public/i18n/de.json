@@ -1,9 +1,9 @@
 {
   "header": {
     "home": "Startseite",
-    "words": "Wörter",
-    "myWords": "Meine Wörter",
-    "addWord": "Wort hinzufügen",
+    "words": "Wortschatz",
+    "myWords": "Mein Wortschatz",
+    "addWord": "Satz hinzufügen",
     "flashcards": "Lernkarten",
     "settings": "Einstellungen",
     "myLanguages": "Meine Sprachen",
@@ -19,7 +19,7 @@
       "aiBadge": "KI-gestützte Übersetzungen",
       "subtitle": "Dein persönliches Vokabelheft, verstärkt durch KI.",
       "description": "Füge Wörter in jeder Sprache hinzu und lass sie sofort von KI übersetzen, ordne sie mit Tags und präge sie dir mit interaktiven Lernkarten ein.",
-      "myWords": "Meine Wörter",
+      "myWords": "Mein Wortschatz",
       "flashcards": "Lernkarten",
       "getStarted": "Jetzt starten",
       "tryDemo": "Demo ausprobieren",
@@ -34,7 +34,7 @@
         "title": "Organisieren",
         "label": "Tags & Suche",
         "description": "Halte Wörter ordentlich wie in einem Heft — nur smarter, durchsuchbar und immer dabei.",
-        "myWords": "Meine Wörter →",
+        "myWords": "Mein Wortschatz →",
         "createAccount": "Konto erstellen →"
       },
       "learn": {
@@ -48,7 +48,7 @@
         "title": "Hinzufügen",
         "label": "KI-gestützt",
         "description": "Gib ein Wort oder einen Satz ein und die KI übersetzt es sofort. Kein Wörterbuch nötig.",
-        "addWord": "Wort hinzufügen →",
+        "addWord": "Satz hinzufügen →",
         "createAccount": "Konto erstellen →"
       }
     },
@@ -86,14 +86,6 @@
     "right": "Richtig",
     "wrong": "Falsch",
     "skipped": "Übersprungen",
-    "result": {
-      "score": "{{ right }} von {{ total }} richtig ·",
-      "perfect": { "title": "Du rockst!", "message": "Eine perfekte Runde: alles richtig." },
-      "great": { "title": "Ausgezeichnet!", "message": "Fast perfekt. Nur noch ein paar zum Feilen." },
-      "good": { "title": "Gut gemacht", "message": "Solide Fortschritte. Bleib dran." },
-      "fair": { "title": "Auf gutem Weg", "message": "Die Hälfte hast du. Noch eine Runde hilft beim Merken." },
-      "poor": { "title": "Weiter üben", "message": "Schwierige Runde, aber jede Wiederholung zählt. Versuch es nochmal!" }
-    },
     "practiceAgain": "Nochmal üben",
     "changeLanguages": "Sprachen wechseln",
     "ctaTitle": "Mit deinem eigenen Wortschatz üben",
@@ -197,5 +189,153 @@
     },
     "wantOwnWords": "Möchtest du deinen eigenen Wortschatz üben?",
     "createFreeAccount": "Kostenloses Konto erstellen"
+  },
+  "quickAdd": {
+    "open": "Satz hinzufügen"
+  },
+  "gettingStarted": {
+    "title": "In 3 Schritten loslegen",
+    "progress": "{{ done }} von {{ total }} erledigt",
+    "dismiss": "Ausblenden",
+    "done": "Erledigt",
+    "go": "Los",
+    "steps": {
+      "languages": "Wähle die Sprachen, die du lernst",
+      "firstWord": "Füge deinen ersten Satz hinzu: die KI übersetzt ihn",
+      "firstSession": "Übe ihn mit Lernkarten"
+    }
+  },
+  "wordList": {
+    "searchPlaceholder": "Deine Sätze durchsuchen",
+    "loading": "Wird geladen…",
+    "noMatch": "Keine Sätze passen zu \"{{ term }}\".",
+    "clearSearch": "Suche löschen",
+    "emptyTitle": "Dein Wortschatz ist leer",
+    "emptyText": "Füge deinen ersten Satz hinzu: die KI übersetzt ihn für dich.",
+    "emptyFiltered": "Keine Sätze für die gewählten Sprachen.",
+    "colSentence": "Satz",
+    "colTranslation": "Übersetzung",
+    "colDescription": "Beschreibung",
+    "colLanguages": "Sprachen",
+    "colActions": "Aktionen",
+    "view": "Ansehen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "myLanguages": "Meine Sprachen",
+    "uncheckToEdit": "Meine Sprachen abwählen, um zu ändern",
+    "any": "Alle",
+    "swap": "Sprachen tauschen",
+    "noLanguageSettings": "Keine Spracheinstellungen festgelegt.",
+    "configure": "Hier einrichten.",
+    "add": "Satz hinzufügen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {{ page }} von {{ total }}",
+    "confirmDelete": "Möchtest du \"{{ sentence }}\" wirklich löschen?",
+    "loadError": "Dein Wortschatz konnte nicht geladen werden.",
+    "languagesError": "Spracheinstellungen konnten nicht geladen werden.",
+    "deleteError": "Der Satz konnte nicht gelöscht werden."
+  },
+  "wordDetail": {
+    "title": "Satzdetails",
+    "sentence": "Satz",
+    "translation": "Übersetzung",
+    "description": "Beschreibung",
+    "edit": "Bearbeiten",
+    "back": "Zurück zum Wortschatz",
+    "loading": "Wird geladen…"
+  },
+  "wordForm": {
+    "addTitle": "Satz hinzufügen",
+    "editTitle": "Satz bearbeiten",
+    "intro": "Gib einen Satz (oder ein einzelnes Wort) ein und drücke Enter: die KI übersetzt ihn für dich.",
+    "from": "Von",
+    "to": "Nach",
+    "swap": "Sprachen tauschen",
+    "sentence": "Satz",
+    "sentencePlaceholder": "z. B. Die Katze sitzt auf der Matte",
+    "sentenceInvalid": "Bitte gib einen gültigen Satz ein.",
+    "translateAi": "Mit KI übersetzen",
+    "translateHint": "Drücke Enter, um ihn mit KI zu übersetzen.",
+    "quotaReached": "Monatliches KI-Übersetzungslimit erreicht: gib die Übersetzung selbst ein.",
+    "translation": "Übersetzung",
+    "translationPlaceholder": "Bei Bedarf anpassen, Enter zum Speichern",
+    "translationInvalid": "Bitte gib eine gültige Übersetzung ein.",
+    "description": "Beschreibung",
+    "optional": "(optional)",
+    "tags": "Tags",
+    "suggestTags": "Tags vorschlagen",
+    "suggesting": "Wird vorgeschlagen…",
+    "save": "Speichern",
+    "update": "Aktualisieren",
+    "cancel": "Abbrechen",
+    "myVocabulary": "Mein Wortschatz",
+    "view": "Ansehen",
+    "added": "Satz zu deinem Wortschatz hinzugefügt!",
+    "updated": "Satz aktualisiert!",
+    "loadEditError": "Der Satz konnte nicht zum Bearbeiten geladen werden.",
+    "loadLanguagesError": "Spracheinstellungen konnten nicht geladen werden.",
+    "updateError": "Beim Aktualisieren ist etwas schiefgelaufen.",
+    "saveError": "Beim Speichern ist etwas schiefgelaufen.",
+    "translateError": "KI-Übersetzung fehlgeschlagen. Du kannst die Übersetzung selbst eingeben."
+  },
+  "flashcard": {
+    "myLanguages": "Meine Sprachen",
+    "uncheckToEdit": "Meine Sprachen abwählen, um zu ändern",
+    "fromLanguage": "Ausgangssprache",
+    "toLanguage": "Zielsprache",
+    "loading": "Lernkarten werden geladen…",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "tryAgain": "Erneut versuchen",
+    "selectLanguagesTitle": "Wähle deine Sprachen",
+    "selectLanguagesText": "Wähle oben die Sprachen, um mit dem Üben zu beginnen.",
+    "emptyTitle": "Noch nichts zu wiederholen",
+    "emptyText": "Füge ein paar Sätze zu deinem Wortschatz hinzu, um mit dem Üben zu beginnen.",
+    "addSentences": "Sätze hinzufügen",
+    "cardProgress": "Karte {{ current }} von {{ total }}",
+    "question": "Kennst du die Übersetzung?",
+    "details": "Details",
+    "iDontKnow": "Weiß ich nicht",
+    "iKnow": "Weiß ich",
+    "skip": "Überspringen",
+    "resultKnown": "Gewusst",
+    "resultUnknown": "Nicht gewusst",
+    "skipped": "Übersprungen",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "pause": "Automatisches Weiter pausieren",
+    "resume": "Automatisches Weiter fortsetzen",
+    "openPage": "Satzseite öffnen",
+    "score": "{{ right }} von {{ total }} richtig.",
+    "right": "Richtig",
+    "wrong": "Falsch",
+    "practiceAgain": "Nochmal üben",
+    "backToVocabulary": "Zurück zum Wortschatz",
+    "loadSettingsError": "Einstellungen konnten nicht geladen werden. Bitte versuche es erneut.",
+    "loadWordsError": "Sätze konnten nicht geladen werden. Bitte versuche es erneut.",
+    "saveReviewError": "Die Wiederholung konnte nicht gespeichert werden. Bitte versuche es erneut."
+  },
+  "flashcardResult": {
+    "score": "{{ right }} von {{ total }} richtig ·",
+    "perfect": {
+      "title": "Du rockst!",
+      "message": "Eine perfekte Runde: alles richtig."
+    },
+    "great": {
+      "title": "Ausgezeichnet!",
+      "message": "Fast perfekt. Nur noch ein paar zum Feilen."
+    },
+    "good": {
+      "title": "Gut gemacht",
+      "message": "Solide Fortschritte. Bleib dran."
+    },
+    "fair": {
+      "title": "Auf gutem Weg",
+      "message": "Die Hälfte hast du. Noch eine Runde hilft beim Merken."
+    },
+    "poor": {
+      "title": "Weiter üben",
+      "message": "Schwierige Runde, aber jede Wiederholung zählt. Versuch es nochmal!"
+    }
   }
 }

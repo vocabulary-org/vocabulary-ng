@@ -10,9 +10,11 @@ import {
 } from 'keycloak-angular';
 import { TranslocoModule } from '@jsverse/transloco';
 
+import { GettingStartedComponent } from '../getting-started/getting-started.component';
+
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, DisclaimerComponent, TranslocoModule],
+  imports: [RouterLink, DisclaimerComponent, TranslocoModule, GettingStartedComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })

@@ -1,5 +1,4 @@
 import { Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
-import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { WordService } from '../../shared/service/word/word.service';
 import {
   FormControl,
@@ -7,81 +6,35 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material/core';
 import { CreateWordRequest, TagSuggestion, Word } from '../../shared/model/word.model';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Language } from '../../shared/model/language';
 
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { AutoTranslationComponent } from '../auto-translation/auto-translation.component';
 import { LanguagesStore } from '../../shared/store/language.store';
 import { UserLanguagesService } from '../../shared/service/user/user-languages.service';
 import { TagService } from '../../shared/service/word/tag.service';
-
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-
-class TouchedDirtyMatcher implements ErrorStateMatcher {
-  isErrorState(control: FormControl | null): boolean {
-    return !!(control?.invalid && control.dirty && control.touched);
-  }
-}
+import { TranslateService } from '../../shared/service/word/translate.service';
+import { LANGUAGE_FLAGS } from '../../shared/model/flag';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-word-create',
   standalone: true,
-  providers: [{ provide: ErrorStateMatcher, useClass: TouchedDirtyMatcher }],
-  imports: [
-    ReactiveFormsModule,
-    CommonModule,
-    AutoTranslationComponent,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-    CdkTextareaAutosize,
-  ],
+  imports: [ReactiveFormsModule, CommonModule, RouterLink, TranslocoModule],
   templateUrl: './word-create-update.component.html',
-  animations: [
-    trigger('pageEnter', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(18px)' }),
-        animate('420ms ease-out', style({ opacity: 1, transform: 'none' }))
-      ])
-    ]),
-    trigger('cardEnter', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(14px) scale(0.98)' }),
-        animate('360ms ease-out', style({ opacity: 1, transform: 'none' }))
-      ])
-    ]),
-    trigger('staggerItems', [
-      transition(':enter', [
-        query('.anim-item', [
-          style({ opacity: 0, transform: 'translateY(10px)' }),
-          stagger(60, [animate('280ms ease-out', style({ opacity: 1, transform: 'none' }))])
-        ], { optional: true })
-      ])
-    ])
-  ],
 })
 export class WordCreateUpdateComponent {
-  @ViewChild('sentenceInput') sentenceInput!: ElementRef<HTMLTextAreaElement>;
+  @ViewChild('sentenceInput') sentenceInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('translationInput') translationInput?: ElementRef<HTMLInputElement>;
   private readonly wordService = inject(WordService);
   private readonly languageStore = inject(LanguagesStore);
   private readonly userLanguagesService = inject(UserLanguagesService);
   private readonly tagService = inject(TagService);
+  private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -94,6 +47,16 @@ export class WordCreateUpdateComponent {
   isSubmitting = signal(false);
   suggestedTags = signal<TagSuggestion[]>([]);
   selectedTags = signal<TagSuggestion[]>([]);
+  isTranslating = signal(false);
+  isQuotaReached = signal(false);
+  translateError = signal<string | null>(null);
+  /** uuid of the word just added, for the "View" link in the success message. */
+  lastSavedUuid = signal<string | null>(null);
+
+  readonly flags = LANGUAGE_FLAGS;
+
+  /** Sentence the current translation belongs to, so Enter doesn't re-translate (or overwrite) it. */
+  private translatedFor = '';
 
   private messageTimer: ReturnType<typeof setTimeout> | null = null;
   originalFormValue: any;
@@ -130,6 +93,11 @@ export class WordCreateUpdateComponent {
   }
 
   ngOnInit(): void {
+    this.translateService.isQuotaReached().subscribe({
+      next: (v) => this.isQuotaReached.set(v),
+      error: () => this.isQuotaReached.set(false),
+    });
+
     const paramUuid = this.route.snapshot.paramMap.get('uuid');
     if (!paramUuid) {
       this.loadWordForCreate();
@@ -160,11 +128,12 @@ export class WordCreateUpdateComponent {
           this.selectedTags.set(word.tags);
           this.suggestedTags.set(word.tags);
         }
+        this.translatedFor = word.sentence;
         this.originalFormValue = this.form.getRawValue();
       },
       error: () => {
         this.isError.set(true);
-        this.message.set('Unable to load the word for editing.');
+        this.message.set(this.transloco.translate('wordForm.loadEditError'));
       },
     });
   }
@@ -183,7 +152,7 @@ export class WordCreateUpdateComponent {
       },
       error: () => {
         this.isError.set(true);
-        this.message.set('Unable to load language settings.');
+        this.message.set(this.transloco.translate('wordForm.loadLanguagesError'));
       },
     });
   }
@@ -198,7 +167,10 @@ export class WordCreateUpdateComponent {
     this.selectedTags.set([]);
 
     this.tagService.suggest({ sentence, languageCode }).subscribe({
-      next: tags => this.suggestedTags.set(tags),
+      next: tags => {
+        this.suggestedTags.set(tags);
+        this.selectedTags.set(tags);
+      },
       error: err => console.error('Tag suggestion failed', err),
       complete: () => this.isSuggestingTags.set(false),
     });
@@ -240,14 +212,14 @@ export class WordCreateUpdateComponent {
       this.wordService.updateWord(this.uuid()!, word).subscribe({
         next: () => {
           this.isSubmitting.set(false);
-          this.setSuccessMessage('Word updated successfully!');
+          this.setSuccessMessage(this.transloco.translate('wordForm.updated'));
           setTimeout(() => this.router.navigate(['/word/list']), 900);
         },
         error: (error: HttpErrorResponse) => {
           this.isSubmitting.set(false);
           this.isError.set(true);
           const body = error.error;
-          this.message.set(body?.message ?? 'Something went wrong while updating.');
+          this.message.set(body?.message ?? this.transloco.translate('wordForm.updateError'));
         },
       });
       return;
@@ -257,7 +229,10 @@ export class WordCreateUpdateComponent {
       next: (response: HttpResponse<Word>) => {
         this.isSubmitting.set(false);
         if (response.status === 201) {
-          this.setSuccessMessage('Word added to your vocabulary!');
+          this.setSuccessMessage(this.transloco.translate('wordForm.added'));
+          this.lastSavedUuid.set(response.body?.uuid ?? null);
+          this.translatedFor = '';
+          this.translateError.set(null);
           this.form.controls.sentence.reset();
           this.form.controls.translation.reset();
           this.form.controls.description.reset();
@@ -273,7 +248,7 @@ export class WordCreateUpdateComponent {
         this.isSubmitting.set(false);
         this.isError.set(true);
         const body = error.error;
-        this.message.set(body?.message ?? 'Something went wrong.');
+        this.message.set(body?.message ?? this.transloco.translate('wordForm.saveError'));
       },
     });
   }
@@ -288,6 +263,57 @@ export class WordCreateUpdateComponent {
   clearMessage(): void {
     if (this.messageTimer) clearTimeout(this.messageTimer);
     this.message.set(null);
+    this.lastSavedUuid.set(null);
+  }
+
+  get canTranslate(): boolean {
+    const v = this.form.value;
+    return !!v.sentence?.trim() && !!v.language && !!v.languageTo && !this.isTranslating() && !this.isQuotaReached();
+  }
+
+  /**
+   * Enter in the sentence field: translate with AI (and suggest tags) instead of submitting the form.
+   * If the translation already matches this sentence, or AI isn't available, just move to the translation.
+   */
+  onSentenceEnter(event: Event): void {
+    event.preventDefault();
+    const text = this.form.value.sentence?.trim() ?? '';
+    if (!text) return;
+    if ((text === this.translatedFor && this.form.value.translation?.trim()) || !this.canTranslate) {
+      this.focusTranslation();
+      return;
+    }
+    this.translate();
+  }
+
+  translate(): void {
+    if (!this.canTranslate) return;
+    const text = this.form.value.sentence!.trim();
+
+    this.isTranslating.set(true);
+    this.translateError.set(null);
+
+    this.translateService
+      .translate({ text, from: this.form.value.language!.code, to: [this.form.value.languageTo!.code] })
+      .subscribe({
+        next: (res) => {
+          this.onTranslated(res.translations?.[0]?.text ?? '');
+          this.translatedFor = text;
+          this.isTranslating.set(false);
+          this.focusTranslation();
+        },
+        error: (err: HttpErrorResponse) => {
+          this.isTranslating.set(false);
+          this.translateError.set(err.error?.message ?? this.transloco.translate('wordForm.translateError'));
+          this.focusTranslation();
+        },
+      });
+
+    if (!this.isEdit() && !this.selectedTags().length) this.suggestTags();
+  }
+
+  private focusTranslation(): void {
+    setTimeout(() => this.translationInput?.nativeElement.focus());
   }
 
   onCancel(): void {

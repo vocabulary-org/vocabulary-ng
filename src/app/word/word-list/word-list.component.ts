@@ -12,9 +12,10 @@ import { TooltipDirective } from '../../shared/directive/tooltip.directive';
 import { Subject, forkJoin } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-word-list',
-  imports: [CommonModule, RouterLink, ReactiveFormsModule, FormsModule, TooltipDirective],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, FormsModule, TooltipDirective, TranslocoModule],
   templateUrl: './word-list.component.html',
   styleUrl: './word-list.component.css',
 })
@@ -39,6 +40,7 @@ export class WordListComponent implements OnInit, OnDestroy {
   public filterToUuid = '';
 
   private readonly wordService = inject(WordService);
+  private readonly transloco = inject(TranslocoService);
   private readonly userLanguagesService = inject(UserLanguagesService);
   private readonly languageService = inject(LanguageService);
   private destroy$ = new Subject<void>();
@@ -92,7 +94,7 @@ export class WordListComponent implements OnInit, OnDestroy {
           this.loading = false;
         },
         error: () => {
-          this.error = 'Error while loading words';
+          this.error = this.transloco.translate('wordList.loadError');
           this.loading = false;
         },
       });
@@ -145,7 +147,7 @@ export class WordListComponent implements OnInit, OnDestroy {
         }
       },
       error: () => {
-        this.error = 'Could not load language settings';
+        this.error = this.transloco.translate('wordList.languagesError');
         this.filterMyLanguages = false;
       },
     });
@@ -157,12 +159,12 @@ export class WordListComponent implements OnInit, OnDestroy {
   }
 
   public onDelete(word: Word): void {
-    const confirmed = confirm(`Do you really want to delete "${word.sentence}"?`);
+    const confirmed = confirm(this.transloco.translate('wordList.confirmDelete', { sentence: word.sentence }));
     if (!confirmed) return;
 
     this.wordService.delete(word.uuid).subscribe({
       next: () => this.reload(this.currentPage),
-      error: () => { this.error = 'Error while deleting word'; },
+      error: () => { this.error = this.transloco.translate('wordList.deleteError'); },
     });
   }
 
