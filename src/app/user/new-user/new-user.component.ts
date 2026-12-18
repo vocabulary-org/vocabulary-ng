@@ -125,8 +125,9 @@ export class NewUserComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  login() {
-    this.keycloak.login();
+  /** Skip the Keycloak login form and go straight to Google ('google' is the IdP alias). */
+  loginWithGoogle() {
+    this.keycloak.login({ idpHint: 'google' });
   }
 
   get isSubmitDisabled(): boolean {

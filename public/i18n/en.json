@@ -16,8 +16,9 @@
   "landing": {
     "hero": {
       "title": "Vocabulary Builder",
-      "subtitle": "Embrace the essence of traditional paper vocabularies in a digital format.",
-      "description": "Effortlessly organize, learn, and reinforce new words with the added power of interactive flashcards.",
+      "aiBadge": "AI-powered translations",
+      "subtitle": "Your personal vocabulary notebook, supercharged by AI.",
+      "description": "Add words in any language and let AI translate them instantly, keep them organized with tags, and make them stick with interactive flashcards.",
       "myWords": "My Words",
       "flashcards": "Flashcards",
       "getStarted": "Get Started",
@@ -28,33 +29,37 @@
     },
     "features": {
       "title": "How it works",
-      "subtitle": "Three simple steps to build your vocabulary",
+      "subtitle": "Three simple steps, with AI doing the heavy lifting",
       "organize": {
         "title": "Organize",
+        "label": "Tags & search",
         "description": "Keep words tidy like a notebook — only smarter, searchable, and always with you.",
-        "myWords": "My words →"
+        "myWords": "My words →",
+        "createAccount": "Create an account →"
       },
       "learn": {
         "title": "Learn",
-        "description": "Use flashcards and spaced repetition to lock new words into long-term memory.",
+        "label": "Smart review",
+        "description": "Practice with flashcards that put new words first and bring older ones back after a pause.",
         "practiceNow": "Practice now →",
         "tryDemo": "Try the demo →"
       },
       "add": {
         "title": "Add",
-        "description": "Save new words and get them translated instantly with AI.",
+        "label": "AI-powered",
+        "description": "Type a word or sentence and AI translates it instantly. No dictionary needed.",
         "addWord": "Add a word →",
         "createAccount": "Create an account →"
       }
     },
     "cta": {
       "title": "Ready to expand your vocabulary?",
-      "subtitle": "Join for free and start learning today.",
+      "subtitle": "Join for free and let AI help you build your vocabulary.",
       "createAccount": "Create Account"
     },
     "deutsch": {
       "title": "Practice German for free",
-      "subtitle": "Practice German nouns — articles and plural forms. No account needed.",
+      "subtitle": "Practice German nouns — articles and plural forms, with AI-generated example sentences. No account needed.",
       "cta": "Learn German"
     }
   },
@@ -142,8 +147,9 @@
     "emailInvalid": "Please enter a valid e-mail",
     "creating": "Creating your account...",
     "submit": "Register",
-    "orSkip": "Or skip registration and sign in directly",
-    "loginGoogle": "Log in with Google",
+    "loginGoogle": "Continue with Google",
+    "googleHint": "Fastest way: use your Gmail account, no form and no password to remember.",
+    "orEmail": "or register with email",
     "successMessage": "✅ Check your email to complete registration.",
     "errorMessage": "❌ Something went wrong."
   },
