@@ -12,9 +12,9 @@ import { TranslocoModule } from '@jsverse/transloco';
 export class QuickAddComponent {
   private readonly router = inject(Router);
 
-  /** Not needed while already adding or editing a word. */
+  /** Not needed while adding or editing, and would cover the buttons during flashcard practice. */
   get hidden(): boolean {
     const url = this.router.url;
-    return url.startsWith('/word/new-word') || url.startsWith('/word/edit');
+    return url.startsWith('/word/new-word') || url.startsWith('/word/edit') || url.startsWith('/flashcard');
   }
 }

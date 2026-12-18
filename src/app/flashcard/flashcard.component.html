@@ -99,7 +99,7 @@
 
       <!-- Card -->
       <div class="card border-0 shadow-sm mb-3">
-        <div class="card-header bg-transparent border-0 px-4 pt-3 pb-0">
+        <div class="card-header bg-transparent border-0 px-3 px-md-4 pt-3 pb-0">
           @if (state === 'sentence') {
           <span class="small text-muted">{{ 'flashcard.question' | transloco }}</span>
           } @else {
@@ -111,7 +111,7 @@
           }
         </div>
 
-        <div class="card-body text-start px-4 py-4">
+        <div class="card-body text-start px-3 px-md-4 py-4">
           <div class="small text-muted mb-1">{{ flags[fromLanguage?.name ?? ''] }} {{ fromLanguage?.name }}</div>
           <p class="fs-4 lh-sm mb-0">{{ currentWord.sentence }}</p>
           <!-- Answer: always laid out (just invisible) so the card keeps its height and the buttons don't move -->
@@ -141,20 +141,20 @@
           </div>
         </div>
 
-        <div class="card-footer bg-transparent border-0 px-4 pt-0 pb-4">
+        <div class="card-footer bg-transparent border-0 px-3 px-md-4 pt-0 pb-4">
           <div class="d-flex flex-wrap align-items-center gap-2">
           @if (state === 'sentence') {
-          <button class="btn btn-danger px-4" (click)="answer('WRONG')">
+          <button class="btn btn-danger px-3 px-md-4" (click)="answer('WRONG')">
             <i class="bi bi-x-lg me-1"></i>{{ 'flashcard.iDontKnow' | transloco }}
           </button>
-          <button class="btn btn-success px-4" (click)="answer('RIGHT')">
+          <button class="btn btn-success px-3 px-md-4" (click)="answer('RIGHT')">
             <i class="bi bi-check-lg me-1"></i>{{ 'flashcard.iKnow' | transloco }}
           </button>
           <button class="btn btn-link text-muted text-decoration-none" (click)="answer('SKIP')">
             {{ 'flashcard.skip' | transloco }}<i class="bi bi-chevron-right ms-1"></i>
           </button>
           } @else {
-          <button class="btn btn-primary px-4" (click)="next()">
+          <button class="btn btn-primary px-3 px-md-4" (click)="next()">
             {{ (currentIndex + 1 >= words.length ? 'flashcard.finish' : 'flashcard.next') | transloco }}@if (!isPaused) {<span class="opacity-75 ms-1">({{ secondsLeft }})</span>}<i class="bi bi-arrow-right ms-1"></i>
           </button>
           <button class="btn btn-outline-secondary" (click)="togglePause()" [title]="(isPaused ? 'flashcard.resume' : 'flashcard.pause') | transloco" [attr.aria-label]="(isPaused ? 'flashcard.resume' : 'flashcard.pause') | transloco">
