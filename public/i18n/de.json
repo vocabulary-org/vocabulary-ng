@@ -200,5 +200,17 @@
   },
   "quickAdd": {
     "open": "Satz hinzufügen"
+  },
+  "gettingStarted": {
+    "title": "In 3 Schritten loslegen",
+    "progress": "{{ done }} von {{ total }} erledigt",
+    "dismiss": "Ausblenden",
+    "done": "Erledigt",
+    "go": "Los",
+    "steps": {
+      "languages": "Wähle die Sprachen, die du lernst",
+      "firstWord": "Füge deinen ersten Satz hinzu: die KI übersetzt ihn",
+      "firstSession": "Übe ihn mit Lernkarten"
+    }
   }
 }

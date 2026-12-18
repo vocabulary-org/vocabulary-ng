@@ -200,5 +200,17 @@
   },
   "quickAdd": {
     "open": "Add sentence"
+  },
+  "gettingStarted": {
+    "title": "Get started in 3 steps",
+    "progress": "{{ done }} of {{ total }} done",
+    "dismiss": "Hide",
+    "done": "Done",
+    "go": "Go",
+    "steps": {
+      "languages": "Choose the languages you're learning",
+      "firstWord": "Add your first sentence: AI translates it",
+      "firstSession": "Practice it with flashcards"
+    }
   }
 }

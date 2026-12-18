@@ -11,6 +11,7 @@ import { WordView, WordReviewResultType } from '../shared/model/flashcard.model'
 import { ResultTier, resultTierFor } from '../shared/model/flashcard-result';
 import { Language } from '../shared/model/language';
 import { LANGUAGE_FLAGS } from '../shared/model/flag';
+import { FIRST_SESSION_DONE_KEY } from '../getting-started/getting-started.component';
 import { TooltipDirective } from '../shared/directive/tooltip.directive';
 
 /** Time the revealed card stays on screen before moving to the next one. */
@@ -212,6 +213,7 @@ export class FlashcardComponent implements OnInit, OnDestroy {
 
     if (this.currentIndex + 1 >= this.words.length) {
       this.state = 'complete';
+      localStorage.setItem(FIRST_SESSION_DONE_KEY, '1');
     } else {
       this.currentIndex++;
       this.state = 'sentence';

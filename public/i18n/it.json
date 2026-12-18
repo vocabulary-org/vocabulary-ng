@@ -200,5 +200,17 @@
   },
   "quickAdd": {
     "open": "Aggiungi frase"
+  },
+  "gettingStarted": {
+    "title": "Inizia in 3 passi",
+    "progress": "{{ done }} su {{ total }} completati",
+    "dismiss": "Nascondi",
+    "done": "Fatto",
+    "go": "Vai",
+    "steps": {
+      "languages": "Scegli le lingue che stai imparando",
+      "firstWord": "Aggiungi la tua prima frase: la traduce l'AI",
+      "firstSession": "Esercitati con le flashcard"
+    }
   }
 }

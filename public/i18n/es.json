@@ -200,5 +200,17 @@
   },
   "quickAdd": {
     "open": "Añadir frase"
+  },
+  "gettingStarted": {
+    "title": "Empieza en 3 pasos",
+    "progress": "{{ done }} de {{ total }} completados",
+    "dismiss": "Ocultar",
+    "done": "Hecho",
+    "go": "Ir",
+    "steps": {
+      "languages": "Elige los idiomas que estás aprendiendo",
+      "firstWord": "Añade tu primera frase: la IA la traduce",
+      "firstSession": "Practícala con tarjetas"
+    }
   }
 }
